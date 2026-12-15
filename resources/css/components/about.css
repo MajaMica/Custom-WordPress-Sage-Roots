@@ -1,0 +1,139 @@
+.about-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 112px);
+}
+
+.about-media {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    isolation: isolate;
+    padding: 20px;
+}
+
+.about-media::before {
+    content: "";
+    position: absolute;
+    inset: 10% 4% 6% 12%;
+    z-index: -1;
+    border-radius: 40%;
+    background: radial-gradient(
+        ellipse at center,
+        rgb(143 166 127 / 32%),
+        transparent 75%
+    );
+    filter: blur(32px);
+    pointer-events: none;
+}
+
+.about-media::after {
+    content: "";
+    position: absolute;
+    inset: 0 12% 0 12%;
+    z-index: -1;
+    border: 1px solid rgb(194 163 93 / 30%);
+    border-radius: 36px;
+    transform: rotate(-4deg);
+    pointer-events: none;
+}
+
+.about-film {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 9 / 16;
+    border-radius: 28px;
+    box-shadow:
+        0 8px 20px rgb(35 54 39 / 12%),
+        0 24px 56px rgb(35 54 39 / 18%),
+        0 40px 80px rgb(35 54 39 / 8%);
+}
+
+.about-eyebrow {
+    margin-bottom: 20px;
+    color: #967C46;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.about-divider {
+    width: 48px;
+    height: 2px;
+    margin-bottom: 28px;
+    background: #C2A35D;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 36px;
+    padding-block: 24px;
+    border-top: 1px solid rgb(79 112 82 / 18%);
+    border-bottom: 1px solid rgb(79 112 82 / 18%);
+}
+
+.about-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 8px;
+    text-align: center;
+    border-right: 1px solid rgb(79 112 82 / 14%);
+}
+
+.about-stat:last-child {
+    border-right: 0;
+}
+
+.about-stat-value {
+    color: #4F7052;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.about-stat-label {
+    color: #727971;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 1023px) {
+    .about-editorial {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .about-content {
+        grid-row: 1;
+    }
+
+    .about-media {
+        width: 100%;
+        max-width: 480px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .about-media {
+        padding: 12px;
+    }
+
+    .about-film {
+        max-width: 320px;
+        border-radius: 22px;
+    }
+
+    .about-stats {
+        margin-top: 28px;
+        padding-block: 20px;
+    }
+}

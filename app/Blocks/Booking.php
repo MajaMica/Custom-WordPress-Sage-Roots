@@ -23,7 +23,7 @@ class Booking extends Block
             'opis'             => get_field('opis') ?: 'Recite nam kada želite da dođete i koliko gostiju dolazi. Odgovorićemo vam lično u roku od 24 sata.',
             'benefiti'         => get_field('benefiti') ?: $this->defaultBenefiti(),
             'whatsapp_tekst'   => get_field('whatsapp_tekst') ?: 'Pišite nam na WhatsApp',
-            'whatsapp_broj'    => get_field('whatsapp_broj') ?: '381612222986',
+            'whatsapp_broj'    => get_field('whatsapp_broj') ?: '381652172227',
             'forma_naslov'     => get_field('forma_naslov') ?: 'Pošaljite upit',
             'forma_podnaslov'  => get_field('forma_podnaslov') ?: 'Proverićemo dostupnost i prilagoditi vaš boravak.',
             'forma_dugme'      => get_field('forma_dugme') ?: 'Pošaljite upit',
@@ -69,7 +69,7 @@ class Booking extends Block
             ->addText('whatsapp_tekst', ['label' => 'WhatsApp dugme — tekst'])
             ->addText('whatsapp_broj', [
                 'label' => 'WhatsApp broj',
-                'instructions' => 'Samo brojevi, bez + i razmaka. Npr: 381612222986',
+                'instructions' => 'Samo brojevi, bez + i razmaka. Npr: 381652172227',
             ]);
 
         $block

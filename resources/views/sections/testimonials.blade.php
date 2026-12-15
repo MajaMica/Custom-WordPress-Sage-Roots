@@ -1,6 +1,6 @@
 {{-- Testimonials: guest reviews with sticky stacking cards effect --}}
-<section class="bg-white">
-  <div class="max-w-7xl mx-auto px-6">
+<section data-organic="testimonials" class="section">
+  <div class="site-container">
 
     {{-- Section header --}}
     <div class="mb-12">
@@ -13,7 +13,7 @@
     </div>
 
     {{-- Outer wrapper with cream background --}}
-    <div class="bg-[#F5F0E8] rounded-[20px] p-6 md:p-10">
+    <div class="oaza-review-panel rounded-[28px] p-6 md:p-10 lg:p-12">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
 
         {{-- Left: sticky note --}}
@@ -32,10 +32,10 @@
           @foreach($recenzije as $index => $recenzija)
             @php
               $topValue = 24 + ($index * 4);
-              $zvezdice = (int) ($recenzija['zvezdice'] ?? 5);
+              $zvezdice = max(0, min(5, (int) ($recenzija['zvezdice'] ?? 5)));
             @endphp
-            <div class="sticky mb-6" style="top: {{ $topValue * 4 }}px">
-              <div class="bg-white rounded-[20px] p-6 md:p-8 border border-black/10 shadow-lg">
+            <div class="sticky mb-6 last:mb-0" style="top: {{ $topValue * 4 }}px">
+              <div class="bg-white rounded-[24px] p-6 md:p-8 border border-[#4F7052]/10 shadow-[0_12px_36px_rgba(35,54,39,0.08)]">
                 <div class="flex gap-1 mb-4 text-[#C9A96E]">
                   @for($i = 0; $i < $zvezdice; $i++)
                     <span>★</span>
@@ -44,7 +44,7 @@
                     <span class="text-gray-300">★</span>
                   @endfor
                 </div>
-                <p class="text-[#727971] text-base leading-relaxed mb-6">
+                <p class="text-[#526057] text-base md:text-lg leading-relaxed mb-6">
                   "{{ $recenzija['tekst'] }}"
                 </p>
                 <div class="flex items-center gap-4">
@@ -52,11 +52,12 @@
                     <img src="{{ $recenzija['slika']['url'] }}" alt="{{ $recenzija['ime'] }}"
                          class="w-14 h-14 rounded-full object-cover" />
                   @else
-                    <img src="https://placehold.co/70x70/C2A35D/fff" alt="{{ $recenzija['ime'] }}"
-                         class="w-14 h-14 rounded-full" />
+                    <span aria-hidden="true" class="w-14 h-14 shrink-0 rounded-full bg-[#EAF0EA] text-[#4F7052] flex items-center justify-center text-lg font-bold">
+                      {{ mb_strtoupper(mb_substr(trim($recenzija['ime'] ?? ''), 0, 1)) }}
+                    </span>
                   @endif
                   <div>
-                    <p class="text-black font-extrabold font-manrope text-lg">{{ $recenzija['ime'] }}</p>
+                    <p class="text-[#354F3B] font-extrabold font-manrope text-lg">{{ $recenzija['ime'] }}</p>
                     <p class="text-[#4F7052] text-sm font-semibold">{{ $recenzija['lokacija'] }}</p>
                   </div>
                 </div>

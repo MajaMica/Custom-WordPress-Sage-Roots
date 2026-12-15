@@ -4,18 +4,16 @@ import laravel from 'laravel-vite-plugin'
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
 
 export default defineConfig(({ mode }) => {
-  // Load .env file manually (Vite does not do this by default)
   const env = loadEnv(mode, process.cwd(), '');
-  
-  // Use APP_URL from .env, fallback to hotel-test.test
-  const appUrl = env.APP_URL || 'http://hotel-test.test';
+
+  const appUrl = env.APP_URL || 'http://hotel-live.ddev.site';
   process.env.APP_URL = appUrl;
 
   console.log(`[vite] APP_URL: ${appUrl}`);
 
   return {
     base: '/app/themes/sage/public/build/',
-    
+
     plugins: [
       tailwindcss(),
       laravel({
@@ -38,7 +36,7 @@ export default defineConfig(({ mode }) => {
         disableTailwindBorderRadius: false,
       }),
     ],
-    
+
     resolve: {
       alias: {
         '@scripts': '/resources/js',
@@ -48,7 +46,6 @@ export default defineConfig(({ mode }) => {
       },
     },
 
-    // Server config for cross-origin access from hotel-test.test
     server: {
       host: '0.0.0.0',
       port: 5173,
@@ -56,8 +53,8 @@ export default defineConfig(({ mode }) => {
       cors: true,
       origin: `${appUrl}:5173`,
       hmr: {
-        host: 'hotel-test.test',
-        protocol: 'ws',
+        host: 'hotel-live.ddev.site',
+        protocol: 'ws', clientPort: 5173,
       },
     },
   };

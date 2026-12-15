@@ -1,6 +1,9 @@
 {{-- Booking section: inquiry form --}}
-<section id="booking" class="py-20 bg-white">
-  <div class="max-w-7xl mx-auto px-6">
+@php
+  $sectionPadding = is_page('kontakt') ? 'pt-32 lg:pt-56' : '';
+@endphp
+<section id="booking" class="py-20 {{ $sectionPadding }}">
+  <div class="site-container">
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
@@ -47,7 +50,7 @@
       </div>
 
       {{-- Right: Inquiry form card --}}
-      <div class="bg-white rounded-[40px] border border-black/10 p-6 md:p-10 shadow-lg">
+      <div class="bg-white rounded-[28px] border border-[#4F7052]/10 p-6 md:p-10 shadow-[0_16px_48px_rgba(35,54,39,0.07)]">
 
         <div class="mb-8">
           <h3 class="text-[#4F6F52] text-2xl font-extrabold font-manrope mb-2">
@@ -64,21 +67,21 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input type="text" name="name" placeholder="Ime i prezime" required
-              class="w-full px-4 py-3 border border-gray-200 rounded-[10px] text-sm focus:outline-none focus:border-[#4F7052] transition" />
+              class="w-full px-4 py-3 border border-[#4F7052]/15 bg-[#FAFAF7] rounded-xl text-sm focus:outline-none focus:border-[#4F7052] transition" />
             <input type="email" name="email" placeholder="Email adresa" required
-              class="w-full px-4 py-3 border border-gray-200 rounded-[10px] text-sm focus:outline-none focus:border-[#4F7052] transition" />
+              class="w-full px-4 py-3 border border-[#4F7052]/15 bg-[#FAFAF7] rounded-xl text-sm focus:outline-none focus:border-[#4F7052] transition" />
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input type="date" name="date"
-              class="w-full px-4 py-3 border border-gray-200 rounded-[10px] text-sm focus:outline-none focus:border-[#4F7052] transition text-gray-500" />
+              class="w-full px-4 py-3 border border-[#4F7052]/15 bg-[#FAFAF7] rounded-xl text-sm focus:outline-none focus:border-[#4F7052] transition text-gray-500" />
             <input type="tel" name="phone" placeholder="Telefon / WhatsApp"
-              class="w-full px-4 py-3 border border-gray-200 rounded-[10px] text-sm focus:outline-none focus:border-[#4F7052] transition" />
+              class="w-full px-4 py-3 border border-[#4F7052]/15 bg-[#FAFAF7] rounded-xl text-sm focus:outline-none focus:border-[#4F7052] transition" />
           </div>
 
           <textarea name="message" rows="4"
             placeholder="Recite nam o vašem idealnom boravku — datumi, broj gostiju, posebne prilike..."
-            class="w-full px-4 py-3 border border-gray-200 rounded-[10px] text-sm focus:outline-none focus:border-[#4F7052] transition resize-none"></textarea>
+            class="w-full px-4 py-3 border border-[#4F7052]/15 bg-[#FAFAF7] rounded-xl text-sm focus:outline-none focus:border-[#4F7052] transition resize-none"></textarea>
 
           <button type="submit"
             class="w-full bg-[#4F7052] hover:bg-[#3d5a40] text-white py-4 rounded-[17px] font-semibold text-base transition duration-300">

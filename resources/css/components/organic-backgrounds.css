@@ -1,0 +1,131 @@
+[data-organic] {
+    position: relative;
+    isolation: isolate;
+}
+
+.organic-layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 22%,
+        #000 78%,
+        transparent 100%
+    );
+}
+
+.organic-layer::before,
+.organic-layer::after {
+    content: "";
+    position: absolute;
+    width: clamp(340px, 65vw, 1100px);
+    aspect-ratio: 1.25;
+    border-radius: 45% 55% 60% 40%;
+    animation-play-state: paused;
+}
+
+.organic-layer::before {
+    background: radial-gradient(
+        ellipse at center,
+        rgb(143 166 127 / 48%) 0%,
+        rgb(168 179 148 / 24%) 38%,
+        transparent 78%
+    );
+    animation: organic-drift 26s ease-in-out infinite alternate;
+    animation-play-state: paused;
+}
+
+.organic-layer::after {
+    background: radial-gradient(
+        ellipse at center,
+        rgb(201 169 110 / 34%) 0%,
+        rgb(224 205 165 / 17%) 40%,
+        transparent 78%
+    );
+    animation: organic-drift 34s ease-in-out infinite alternate-reverse;
+    animation-play-state: paused;
+}
+
+[data-organic="about"] .organic-layer::before {
+    top: -25%;
+    right: -20%;
+}
+
+[data-organic="about"] .organic-layer::after {
+    bottom: -45%;
+    right: 10%;
+}
+
+[data-organic="amenities"] .organic-layer::before {
+    top: -65%;
+    left: -15%;
+    opacity: 0.65;
+}
+
+[data-organic="amenities"] .organic-layer::after {
+    bottom: -65%;
+    right: -10%;
+}
+
+[data-organic="contact"] .organic-layer::before,
+[data-organic="included"] .organic-layer::before {
+    top: -25%;
+    left: -25%;
+}
+
+[data-organic="contact"] .organic-layer::after,
+[data-organic="included"] .organic-layer::after {
+    bottom: -35%;
+    right: -20%;
+}
+
+[data-organic="contact-map"] .organic-layer::before,
+[data-organic="testimonials"] .organic-layer::before {
+    bottom: -30%;
+    right: -20%;
+}
+
+[data-organic="contact-map"] .organic-layer::after,
+[data-organic="testimonials"] .organic-layer::after {
+    top: -25%;
+    left: -20%;
+}
+
+.organic-active .organic-layer::before,
+.organic-active .organic-layer::after {
+    animation-play-state: running;
+}
+
+@keyframes organic-drift {
+    0% {
+        transform: translate3d(-4%, -3%, 0) rotate(-8deg) scale(0.95);
+    }
+
+    50% {
+        transform: translate3d(7%, 4%, 0) rotate(6deg) scale(1.08);
+    }
+
+    100% {
+        transform: translate3d(-2%, 8%, 0) rotate(14deg) scale(1);
+    }
+}
+
+@media (max-width: 767px) {
+    .organic-layer::before,
+    .organic-layer::after {
+        width: 125vw;
+        opacity: 0.65;
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .organic-layer::before,
+    .organic-layer::after {
+        animation: none;
+    }
+}

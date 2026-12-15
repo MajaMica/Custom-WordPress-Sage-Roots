@@ -1,0 +1,117 @@
+<section class="section gallery-page">
+  <div class="site-container">
+
+    @php
+      $validSlike = collect($slike ?? [])
+        ->filter(fn($item) => !empty($item['slika']['url']))
+        ->map(fn($item) => [
+          'url' => $item['slika']['url'],
+          'alt' => ($item['alt'] ?? '') ?: ($item['slika']['alt'] ?? 'Lipovačka Oaza'),
+        ])
+        ->values();
+
+      $fallbackSlike = collect([
+        ['src' => 'hero-vila.webp', 'alt' => 'Dvorište i bazen'],
+        ['src' => 'bathroom.webp', 'alt' => 'Kupatilo'],
+        ['src' => 'bedroom.webp', 'alt' => 'Spavaća soba'],
+        ['src' => 'bedroom1.webp', 'alt' => 'Spavaća soba 2'],
+        ['src' => 'livingroom.webp', 'alt' => 'Dnevni boravak'],
+      ])->map(fn($item) => [
+        'url' => \Illuminate\Support\Facades\Vite::asset('resources/images/' . $item['src']),
+        'alt' => $item['alt'],
+      ]);
+
+      $images = $validSlike->isNotEmpty() ? $validSlike : $fallbackSlike;
+      $featuredImages = $images->take(4);
+      $remainingImages = $images->skip(4);
+
+      $uploads = wp_upload_dir();
+      $videoUrl = $uploads['baseurl'] . '/2026/09/oaza-story.mp4';
+      $posterUrl = $uploads['baseurl'] . '/2026/09/oaza-story-poster.webp';
+    @endphp
+
+    <div class="gallery-heading">
+      <div>
+        <p class="gallery-eyebrow">Lipovačka Oaza / Galerija</p>
+        <h1 class="text-[#4F7052] text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight font-manrope">
+          {{ $naslov }}
+        </h1>
+      </div>
+
+      <p class="text-[#727971] text-base md:text-lg leading-relaxed max-w-md">
+        {!! $podnaslov !!}
+      </p>
+    </div>
+
+    <div class="gallery-toolbar">
+      <span class="gallery-eyebrow">Svi kadrovi</span>
+      <span class="gallery-count">{{ $images->count() }} fotografija · 1 video</span>
+    </div>
+
+    <div class="gallery-film-grid">
+
+      <div class="gallery-film" data-gallery-film>
+        <video
+          class="gallery-film-video"
+          data-gallery-video
+          data-src="{{ $videoUrl }}"
+          poster="{{ $posterUrl }}"
+          preload="none"
+          playsinline
+          aria-label="Video obilazak Lipovačke Oaze"
+        ></video>
+
+        <button type="button"
+                class="gallery-film-trigger"
+                data-gallery-play
+                aria-label="Pokreni video obilazak">
+
+          <span class="gallery-tag gallery-film-tag">Video tour</span>
+
+          <span class="gallery-film-play">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </span>
+
+          <span class="gallery-film-caption">
+            <span class="gallery-film-eyebrow">Lipovačka Oaza</span>
+            <span class="gallery-film-title">Doživite Oazu.</span>
+            <span class="gallery-film-duration">01:23 · Video obilazak</span>
+          </span>
+
+        </button>
+
+        <p class="gallery-film-error" data-gallery-error hidden role="alert">
+          Video trenutno nije dostupan. Pokušajte ponovo.
+        </p>
+      </div>
+
+      @foreach($featuredImages as $image)
+        <figure class="gallery-photo gallery-film-photo">
+          <img src="{{ $image['url'] }}"
+               alt="{{ $image['alt'] }}"
+               loading="lazy"
+               decoding="async"
+               class="gallery-image" />
+        </figure>
+      @endforeach
+
+    </div>
+
+    @if($remainingImages->isNotEmpty())
+      <div class="gallery-editorial-grid">
+        @foreach($remainingImages as $image)
+          <figure class="gallery-photo">
+            <img src="{{ $image['url'] }}"
+                 alt="{{ $image['alt'] }}"
+                 loading="lazy"
+                 decoding="async"
+                 class="gallery-image" />
+          </figure>
+        @endforeach
+      </div>
+    @endif
+
+  </div>
+</section>

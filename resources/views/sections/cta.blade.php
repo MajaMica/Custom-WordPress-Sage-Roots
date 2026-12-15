@@ -1,8 +1,8 @@
 {{-- CTA section: contact with background image --}}
-<section class="bg-white">
-  <div class="max-w-7xl mx-auto px-6">
+<section class="section">
+  <div class="site-container">
 
-    <div class="relative rounded-[20px] overflow-hidden min-h-[474px] flex items-center justify-center">
+    <div class="relative rounded-[28px] overflow-hidden min-h-[440px] flex items-center justify-center">
 
       {{-- Background image --}}
       @if($pozadina)
@@ -13,7 +13,7 @@
              class="absolute inset-0 w-full h-full object-cover" />
       @endif
 
-      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="absolute inset-0 oaza-banner-overlay"></div>
 
       <div class="relative z-10 w-full max-w-3xl mx-auto px-6 py-16 md:py-20 text-center">
 
@@ -31,11 +31,11 @@
 
         <div class="flex flex-wrap justify-center gap-4">
           <a href="{{ $dugme_1_link['url'] }}"
-             class="inline-flex items-center justify-center bg-white/80 hover:bg-white text-[#4F7052] px-8 py-4 rounded-[20px] font-bold text-base transition duration-300">
+             class="inline-flex items-center justify-center oaza-button bg-[#F5F0E8] text-[#354F3B] px-8 py-4 rounded-2xl font-bold text-base">
             {{ $dugme_1_tekst }}
           </a>
           <a href="{{ $dugme_2_link['url'] }}"
-             class="inline-flex items-center justify-center border border-white/70 text-white hover:bg-white hover:text-[#4F7052] px-8 py-4 rounded-[20px] font-bold text-base transition duration-300">
+             class="inline-flex items-center justify-center oaza-button oaza-glass-button border border-white/40 text-white px-8 py-4 rounded-2xl font-bold text-base">
             {{ $dugme_2_tekst }}
           </a>
         </div>

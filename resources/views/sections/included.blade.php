@@ -1,9 +1,9 @@
 {{-- Included features: additional amenities --}}
-<section class="bg-white">
-  <div class="max-w-7xl mx-auto px-6">
+<section data-organic="included" class="section">
+  <div class="site-container">
 
     {{-- Section header --}}
-    <div class="max-w-3xl mb-12">
+    <div class="max-w-3xl mb-8 lg:mb-10">
       <p class="text-[#C9A96E] text-sm uppercase tracking-wider mb-3">
         {{ $eyebrow }}
       </p>
@@ -18,8 +18,8 @@
     {{-- Desktop: 4-column grid --}}
     <div class="hidden lg:grid lg:grid-cols-4 gap-4">
       @foreach($features as $feature)
-        <div class="flex items-center gap-4 bg-white border border-black/10 rounded-xl px-6 py-5 hover:shadow-md hover:border-[#4F7052]/30 transition-all duration-300">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#EAF0EA] flex items-center justify-center text-xl">
+        <div class="flex items-center gap-4 oaza-feature bg-white/85 border border-[#4F7052]/10 rounded-2xl px-5 py-5">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#EAF0EA] flex items-center justify-center text-xl">
             {{ $feature['ikonica'] ?: '✓' }}
           </div>
           <span class="text-[#1D1C17] text-sm md:text-base font-medium">
@@ -31,10 +31,10 @@
 
     {{-- Mobile: horizontal slider --}}
     <div class="lg:hidden">
-      <div id="included-slider" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-6 px-6">
+      <div id="included-slider" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-[var(--site-gutter)] px-[var(--site-gutter)]">
         @foreach($features as $feature)
-          <div class="flex items-center gap-4 bg-white border border-black/10 rounded-xl px-6 py-5 flex-shrink-0 w-[85%] snap-center">
-            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-[#EAF0EA] flex items-center justify-center text-xl">
+          <div class="flex items-center gap-4 oaza-feature bg-white/85 border border-[#4F7052]/10 rounded-2xl px-5 py-5 flex-shrink-0 w-[85%] snap-center">
+            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#EAF0EA] flex items-center justify-center text-xl">
               {{ $feature['ikonica'] ?: '✓' }}
             </div>
             <span class="text-[#1D1C17] text-sm font-medium">

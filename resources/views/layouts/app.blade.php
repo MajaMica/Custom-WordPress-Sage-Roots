@@ -19,7 +19,7 @@
 
       @include('sections.header')
 
-      <main id="main" class="main bg-white">
+      <main id="main" class="main">
         @yield('content')
       </main>
 
@@ -30,6 +30,7 @@
       @endif
 
       @include('sections.footer')
+      @include('components.cookie-consent')
     </div>
 
     @php(do_action('get_footer'))

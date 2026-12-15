@@ -1,0 +1,131 @@
+.cookie-consent {
+    position: fixed;
+    bottom: 24px;
+    left: var(--site-gutter);
+    z-index: 100;
+    width: min(420px, calc(100% - var(--site-gutter) * 2));
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    padding: clamp(20px, 3vw, 30px);
+    background: rgb(250 250 247 / 96%);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgb(79 112 82 / 12%);
+    border-radius: 24px;
+    box-shadow:
+        0 8px 24px rgb(24 43 28 / 10%),
+        0 24px 64px rgb(24 43 28 / 12%);
+    color: #37433a;
+}
+
+.cookie-consent[hidden],
+#cookie-preferences[hidden] {
+    display: none;
+}
+
+.cookie-eyebrow {
+    color: #8B7440;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.cookie-consent h2 {
+    color: #4F7052;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.cookie-description {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cookie-button {
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #4F7052;
+    border-radius: 12px;
+    background: #4F7052;
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+
+.cookie-button:hover {
+    background: #3D5940;
+}
+
+.cookie-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: #4F7052;
+}
+
+.cookie-links button,
+.cookie-links a {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cookie-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid rgb(79 112 82 / 15%);
+    font-size: 0.8rem;
+}
+
+.cookie-option p {
+    color: #626B61;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.cookie-option span {
+    font-size: 0.65rem;
+    white-space: nowrap;
+}
+
+.cookie-option input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #4F7052;
+    cursor: pointer;
+}
+
+.cookie-save {
+    width: 100%;
+    margin: 8px 0 12px;
+}
+
+.cookie-consent :focus-visible {
+    outline: 2px solid #4F7052;
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .cookie-consent {
+        bottom: max(16px, env(safe-area-inset-bottom));
+    }
+}

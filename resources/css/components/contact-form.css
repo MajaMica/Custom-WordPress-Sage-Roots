@@ -1,0 +1,27 @@
+.contact-status {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.contact-status[hidden] {
+    display: none;
+}
+
+.contact-status[data-state="success"] {
+    background: #F0F5EF;
+    color: #3D5940;
+    border: 1px solid rgb(79 112 82 / 18%);
+}
+
+.contact-status[data-state="error"] {
+    background: #FBF1ED;
+    color: #934B3D;
+    border: 1px solid rgb(147 75 61 / 18%);
+}
+
+[data-contact-form] button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}

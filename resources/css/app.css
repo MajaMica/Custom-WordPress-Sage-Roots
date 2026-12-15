@@ -1,23 +1,212 @@
 @import "tailwindcss" theme(static);
+@import "./components/cookie-consent.css";
+@import "./components/contact-form.css";
+@import "./components/organic-backgrounds.css";
+@import "./components/gallery.css";
+@import "./components/about.css";
+@import "./components/footer.css";
+@import "./components/home.css";
 @source "../../app/**/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
 
-/* Global section padding */
-main > section {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+:root {
+    --site-background: #FFFFFF;
+    --site-width: 1600px;
+    --site-gutter: clamp(20px, 4.5vw, 64px);
+    --section-spacing: clamp(48px, 5vw, 80px);
 }
 
-@media (min-width: 768px) {
-  main > section {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
+#main {
+    background-color: var(--site-background);
 }
 
-/* Hero exception — no padding */
+.site-container {
+    width: 100%;
+    max-width: var(--site-width);
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+}
+
+main > section.section {
+    padding-block: var(--section-spacing);
+}
+
 main > section.hero-full {
-  padding-top: 0;
-  padding-bottom: 0;
+    padding-block: 0;
+}
+
+/* Capsule header on specific pages */
+body.header-capsule #header-container,
+#header-container.is-scrolled {
+    background: linear-gradient(
+        135deg,
+        rgb(79 112 82 / 90%),
+        rgb(65 96 69 / 86%)
+    );
+    backdrop-filter: blur(40px) saturate(160%);
+    -webkit-backdrop-filter: blur(40px) saturate(160%);
+    box-shadow:
+        0 4px 8px rgb(24 43 28 / 8%),
+        0 16px 32px rgb(24 43 28 / 14%),
+        0 32px 64px rgb(24 43 28 / 10%),
+        inset 0 1px 0 rgb(255 255 255 / 28%),
+        inset 0 0 0 1px rgb(255 255 255 / 12%);
+}
+
+
+/* Mobile menu navigation links */
+.mobile-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-nav ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.mobile-nav ul li a::after {
+  content: '→';
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.2s ease;
+  font-size: 1.25rem;
+}
+
+.mobile-nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  padding-left: 1.5rem;
+}
+
+.mobile-nav ul li a:hover::after {
+  opacity: 0.8;
+  transform: translateX(0);
+}
+
+/* Active menu item */
+.mobile-nav ul li.current-menu-item a {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+.legal-content {
+    color: #37433a;
+    font-size: 1rem;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.legal-content h2 {
+    color: #4F7052;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 2.5rem 0 1rem;
+}
+
+.legal-content h2:first-child {
+    margin-top: 0;
+}
+
+.legal-content h3 {
+    color: #4F7052;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 1.8rem 0 0.8rem;
+}
+
+.legal-content p {
+    margin-bottom: 1.2rem;
+}
+
+.legal-content ul,
+.legal-content ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.legal-content ul {
+    list-style: disc;
+}
+
+.legal-content ol {
+    list-style: decimal;
+}
+
+.legal-content li {
+    margin-bottom: 0.5rem;
+}
+
+.legal-content a {
+    color: #4F7052;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.legal-content strong {
+    font-weight: 700;
+}
+
+.legal-page {
+    background: #F7F7F1;
+    padding-top: clamp(140px, 12vw, 200px);
+    padding-bottom: var(--section-spacing);
+}
+
+.legal-heading {
+    margin-bottom: clamp(32px, 4vw, 64px);
+}
+
+.legal-eyebrow {
+    color: #8B7440;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.legal-heading h1 {
+    color: #4F7052;
+    font-size: clamp(2.25rem, 4.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+}
+
+.legal-divider {
+    width: 64px;
+    height: 2px;
+    background: #C2A35D;
+    margin-top: 1.75rem;
+}
+
+.legal-card {
+    background: #fff;
+    border: 1px solid rgb(79 112 82 / 10%);
+    border-radius: clamp(20px, 3vw, 40px);
+    padding: clamp(24px, 5vw, 80px);
+}
+
+.legal-card > * {
+    max-width: 100ch;
+}
+
+main > section[data-organic="contact"] {
+    padding-bottom: calc(var(--section-spacing) * 0.5);
+}
+
+main > section[data-organic="contact-map"] {
+    padding-top: calc(var(--section-spacing) * 0.5);
 }

@@ -9,3 +9,9 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.aider*
+
+.env.*
+!.env.example
+/build/
+*.backup
