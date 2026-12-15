@@ -63,7 +63,7 @@ This comparison represents local directory size, not page weight or network tran
 
 ### Production Audit Screenshot
 
-![Mobile Lighthouse audit after the editorial redesign](docs/pagespeed.png)
+![Mobile Lighthouse audit after the editorial redesign](docs/pagespeed-mobile-2026-12-15.png)
 
 Two successive mobile audits after the editorial redesign recorded a performance score of 100.
 
@@ -293,7 +293,7 @@ resources/
 docs/
   homepage-desktop.webp
   homepage-mobile.webp
-  pagespeed.png
+  pagespeed-mobile-2026-12-15.png
 
 public/
   build/
