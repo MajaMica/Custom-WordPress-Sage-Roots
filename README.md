@@ -28,11 +28,11 @@ Mobile Lighthouse measurements recorded during successive stages of development.
 | Metric | Initial | Optimized | Editorial redesign |
 | --- | ---: | ---: | ---: |
 | Performance | 99 | 100 | 100 |
-| First Contentful Paint | 1.1 s | 1.1 s | 1.1 s |
-| Largest Contentful Paint | 2.3 s | 1.4 s | 1.7 s |
-| Total Blocking Time | 0 ms | 0 ms | 10 ms |
+| First Contentful Paint | 1.1 s | 1.1 s | 1.2 s |
+| Largest Contentful Paint | 2.3 s | 1.4 s | 1.5 s |
+| Total Blocking Time | 0 ms | 0 ms | 20 ms |
 | Cumulative Layout Shift | 0 | 0 | 0 |
-| Speed Index | 1.4 s | 1.3 s | 1.3 s |
+| Speed Index | 1.4 s | 1.3 s | 1.2 s |
 
 ### Latest Production Audit
 
@@ -49,7 +49,7 @@ Test environment: Lighthouse 13.8.0, emulated Moto G Power, Slow 4G throttling.
 
 The editorial redesign introduced procedural WebGL lighting, layered image composition and scroll-driven motion while retaining a Lighthouse performance score of 100 in the recorded mobile audit.
 
-Compared with the preceding benchmark, LCP increased by 300 ms and TBT by 10 ms. These measurements document the observed rendering cost rather than claiming a performance improvement.
+Compared with the preceding benchmark, LCP increased by 100 ms and TBT by 20 ms. These measurements document the observed rendering cost rather than claiming a performance improvement.
 
 ### Image Asset Optimization
 
@@ -61,11 +61,11 @@ Approximately 96.8% reduction in local image storage through WebP conversion, re
 
 This comparison represents local directory size, not page weight or network transfer size.
 
-### Historical Benchmark
+### Production Audit Screenshot
 
-![Historical PageSpeed benchmark](docs/pagespeed.png)
+![Mobile Lighthouse audit after the editorial redesign](docs/pagespeed.png)
 
-Previously recorded performance scores: 100 desktop / 99 mobile.
+Two successive mobile audits after the editorial redesign recorded a performance score of 100.
 
 All benchmarks are individual Lighthouse laboratory measurements, not aggregated real-user metrics. Field data was unavailable at the time of testing.
 
