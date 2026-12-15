@@ -1,3 +1,4 @@
+import { initOasisHero } from './core/oasis-hero';
 import { initGalleryFilm } from './core/gallery-film';
 import { initOrganicBackgrounds } from './core/organic-backgrounds';
 import 'lenis/dist/lenis.css';
@@ -103,3 +104,5 @@ document.addEventListener('DOMContentLoaded', initSmoothScroll);
 document.addEventListener('DOMContentLoaded', initOrganicBackgrounds);
 
 document.addEventListener('DOMContentLoaded', initGalleryFilm);
+
+document.addEventListener('DOMContentLoaded', initOasisHero);

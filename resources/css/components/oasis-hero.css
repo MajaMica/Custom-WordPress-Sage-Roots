@@ -1,0 +1,289 @@
+.oasis-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #f3f0e7;
+  color: #304b38;
+}
+
+.oasis-hero__atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 98% 0%,
+      rgb(86 108 66 / 55%),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgb(117 137 91 / 32%),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 72% 68%,
+      rgb(116 133 89 / 24%),
+      transparent 46%
+    ),
+    radial-gradient(
+      ellipse at 65% 100%,
+      #e5d4a8,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 10% 100%,
+      #c0cdb1,
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 26% 48%,
+      #fffaf0,
+      transparent 55%
+    ),
+    #e7e5d5;
+}
+
+.oasis-hero__light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 65% 92%,
+      rgb(255 222 145 / 35%),
+      transparent 42%
+    );
+}
+
+.oasis-hero__light canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+
+.oasis-hero__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: .78fr 1.42fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding-block: 120px 64px;
+}
+
+.oasis-hero__content {
+  position: relative;
+  z-index: 5;
+}
+
+.oasis-hero__location {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.oasis-hero__title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.4rem, 5.2vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .94;
+}
+
+.oasis-hero__title span {
+  display: block;
+  color: #687c5e;
+}
+
+.oasis-hero__title strong {
+  display: block;
+  color: #29452b;
+  font-weight: 600;
+}
+
+.oasis-hero__description {
+  max-width: 360px;
+  margin-top: 28px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.65;
+  color: #526252;
+}
+
+.oasis-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.oasis-hero__primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  border-radius: 100px;
+  background: #354f3b;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .3s ease;
+}
+
+.oasis-hero__primary:hover {
+  background: #263c2c;
+}
+
+.oasis-hero__secondary {
+  padding-block: 8px;
+  border-bottom: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.oasis-hero__scene {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1.48;
+  perspective: 1500px;
+  isolation: isolate;
+}
+
+.oasis-hero__ground {
+  position: absolute;
+  left: 8%;
+  right: 0;
+  bottom: 1%;
+  height: 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgb(65 83 48 / 24%),
+    transparent 70%
+  );
+  transform: rotate(-8deg);
+  filter: blur(18px);
+}
+
+.oasis-hero__photo {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid rgb(255 250 226 / 95%);
+}
+
+.oasis-hero__photo picture,
+.oasis-hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.oasis-hero__photo img {
+  object-fit: cover;
+}
+
+.oasis-hero__photo--green {
+  z-index: 2;
+  top: 7%;
+  right: 0;
+  width: 48%;
+  aspect-ratio: 1.02;
+  border-radius: 36px;
+  transform: perspective(1100px)
+    rotateY(-19deg)
+    rotateX(7deg)
+    rotateZ(-7deg);
+  box-shadow:
+    0 0 10px rgb(255 248 216 / 65%),
+    12px 28px 45px rgb(48 75 56 / 18%);
+}
+
+.oasis-hero__photo--burgundy {
+  z-index: 3;
+  top: 14%;
+  left: -5%;
+  width: 69%;
+  aspect-ratio: 1.23;
+  border-radius: 40px;
+  transform: perspective(1100px)
+    rotateY(15deg)
+    rotateX(6deg)
+    rotateZ(-2deg);
+  box-shadow:
+    -4px 5px 18px rgb(255 236 173 / 75%),
+    0 0 24px rgb(255 248 216 / 25%),
+    18px 35px 55px rgb(53 59 38 / 22%);
+}
+
+.oasis-hero__optics {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .oasis-hero__layout {
+    grid-template-columns: 1fr;
+    padding-block: 140px 64px;
+    gap: 24px;
+  }
+
+  .oasis-hero__scene {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .oasis-hero__title {
+    font-size: clamp(3.5rem, 8vw, 6rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .oasis-hero__layout {
+    padding-block: 140px 40px;
+  }
+
+  .oasis-hero__title {
+    font-size: clamp(3rem, 11vw, 4.5rem);
+  }
+
+  .oasis-hero__location {
+    margin-bottom: 20px;
+  }
+
+  .oasis-hero__description {
+    margin-top: 20px;
+  }
+
+  .oasis-hero__actions {
+    margin-top: 24px;
+    gap: 16px;
+  }
+
+  .oasis-hero__scene {
+    aspect-ratio: 1.15;
+  }
+
+  .oasis-hero__photo--green {
+    border-radius: 18px;
+  }
+
+  .oasis-hero__photo--burgundy {
+    border-radius: 22px;
+  }
+}

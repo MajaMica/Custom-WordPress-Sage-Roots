@@ -165,7 +165,7 @@ add_action('widgets_init', function () {
  * Add body class for pages that should have capsule header immediately.
  */
 add_filter('body_class', function ($classes) {
-    if (is_page(['galerija', 'o-nama', 'politika-privatnosti', 'uslovi-koriscenja'])) {
+    if (is_front_page() || is_page(['galerija', 'o-nama', 'politika-privatnosti', 'uslovi-koriscenja'])) {
         $classes[] = 'header-capsule';
     }
     return $classes;

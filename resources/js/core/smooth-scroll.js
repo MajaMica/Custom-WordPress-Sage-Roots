@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import gsap from 'gsap';
 
 export function initSmoothScroll() {
     const reducedMotion = window.matchMedia(
@@ -11,17 +12,26 @@ export function initSmoothScroll() {
 
     let lenis = null;
 
+    function tick(time) {
+        lenis?.raf(time * 1000);
+    }
+
+    function destroy() {
+        gsap.ticker.remove(tick);
+        lenis?.destroy();
+        lenis = null;
+    }
+
     function sync() {
         if (reducedMotion.matches || !desktop.matches) {
-            lenis?.destroy();
-            lenis = null;
+            destroy();
             return;
         }
 
         if (lenis) return;
 
         lenis = new Lenis({
-            autoRaf: true,
+            autoRaf: false,
             lerp: 0.09,
             smoothWheel: true,
             syncTouch: false,
@@ -31,6 +41,7 @@ export function initSmoothScroll() {
             )
         });
 
+        gsap.ticker.add(tick);
         syncMenu();
     }
 
