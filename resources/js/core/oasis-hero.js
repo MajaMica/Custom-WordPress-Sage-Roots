@@ -5,13 +5,11 @@ export function initOasisHero() {
 
     if (!hero) return;
 
-    if (window.matchMedia('(min-width: 1024px)').matches) {
-        import('./oasis-light')
-            .then(({ initOasisLight }) => initOasisLight(hero))
-            .catch(error => {
-                console.warn('Oasis lighting unavailable:', error);
-            });
-    }
+    import('./oasis-light')
+        .then(({ initOasisLight }) => initOasisLight(hero))
+        .catch(error => {
+            console.warn('Oasis lighting unavailable:', error);
+        });
 
     const media = gsap.matchMedia();
 

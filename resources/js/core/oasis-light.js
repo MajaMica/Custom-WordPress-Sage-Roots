@@ -129,7 +129,7 @@ const fragmentShader = `
             (1.0 - smoothstep(0.68, 0.94, uv.y))
         );
 
-        vec3 gold = vec3(1.0, 0.83, 0.53);
+        vec3 gold = vec3(1.0, 0.87, 0.64);
         vec3 ivory = vec3(1.0, 0.99, 0.94);
 
         vec3 color = mix(
@@ -139,7 +139,7 @@ const fragmentShader = `
         );
 
         float alpha = clamp(
-            light * mask * textProtection * 1.5,
+            light * mask * textProtection * 1.35,
             0.0,
             1.0
         );

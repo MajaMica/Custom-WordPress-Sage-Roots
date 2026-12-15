@@ -9,7 +9,7 @@
       </p>
 
       <h1 class="oasis-hero__title">
-        <span>Isključite<br>svet.</span>
+        <span>Isključite<br> svet.</span>
         <strong>Uključite</strong>
         <span>sebe.</span>
       </h1>
