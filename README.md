@@ -1,12 +1,12 @@
 # Lipovačka Oaza — Custom WordPress Theme
 
-A production WordPress theme for a private villa rental, built with Sage (Roots), Laravel Blade, PHP and a modular frontend architecture.
+A production WordPress theme for a private villa rental, combining server-rendered architecture, structured content management, procedural WebGL graphics and custom frontend interactions.
 
-The project combines structured content management, custom server-side functionality, procedural WebGL rendering and performance-conscious frontend engineering without relying on a page builder.
+Designed and developed independently using Sage (Roots), PHP, Laravel Blade and a modular JavaScript architecture, without a page builder.
 
 **Live website:** [lipovackaoaza.com](https://lipovackaoaza.com/)
 
-**Performance:** [Run a live PageSpeed audit](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Flipovackaoaza.com%2F)
+**Live performance audit:** [Google PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Flipovackaoaza.com%2F)
 
 ## Production Preview
 
@@ -23,20 +23,7 @@ The project combines structured content management, custom server-side functiona
 
 ## Production Performance
 
-Mobile Lighthouse measurements recorded during successive stages of development.
-
-| Metric | Initial | Optimized | Editorial redesign |
-| --- | ---: | ---: | ---: |
-| Performance | 99 | 100 | 100 |
-| First Contentful Paint | 1.1 s | 1.1 s | 1.2 s |
-| Largest Contentful Paint | 2.3 s | 1.4 s | 1.5 s |
-| Total Blocking Time | 0 ms | 0 ms | 20 ms |
-| Cumulative Layout Shift | 0 | 0 | 0 |
-| Speed Index | 1.4 s | 1.3 s | 1.2 s |
-
-### Latest Production Audit
-
-December 15, 2026.
+Mobile Lighthouse audit recorded on December 15, 2026, at 20:09 CET.
 
 | Category | Score |
 | --- | ---: |
@@ -45,29 +32,19 @@ December 15, 2026.
 | Best Practices | 100 |
 | SEO | 92 |
 
-Test environment: Lighthouse 13.8.0, emulated Moto G Power, Slow 4G throttling.
+| Metric | Result |
+| --- | ---: |
+| First Contentful Paint | 1.2 s |
+| Largest Contentful Paint | 1.5 s |
+| Total Blocking Time | 20 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 1.2 s |
 
-The editorial redesign introduced procedural WebGL lighting, layered image composition and scroll-driven motion while retaining a Lighthouse performance score of 100 in the recorded mobile audit.
+![Production mobile Lighthouse audit](docs/pagespeed-mobile-2026-12-15.png)
 
-Compared with the preceding benchmark, LCP increased by 100 ms and TBT by 20 ms. These measurements document the observed rendering cost rather than claiming a performance improvement.
+Test environment: Lighthouse 13.8.0, emulated Moto G Power, Slow 4G throttling, initial page load.
 
-### Image Asset Optimization
-
-| Metric | Before | After |
-| --- | ---: | ---: |
-| Theme image directory | 241 MB | 7.6 MB |
-
-Approximately 96.8% reduction in local image storage through WebP conversion, resizing and removal of original source images from the theme directory.
-
-This comparison represents local directory size, not page weight or network transfer size.
-
-### Production Audit Screenshot
-
-![Mobile Lighthouse audit after the editorial redesign](docs/pagespeed-mobile-2026-12-15.png)
-
-Two successive mobile audits after the editorial redesign recorded a performance score of 100.
-
-All benchmarks are individual Lighthouse laboratory measurements, not aggregated real-user metrics. Field data was unavailable at the time of testing.
+These results represent a laboratory measurement of the production website. They are not aggregated real-user performance metrics.
 
 ## Technology Stack
 
@@ -79,11 +56,13 @@ All benchmarks are individual Lighthouse laboratory measurements, not aggregated
 | PHP 8.3+ | Server-side logic |
 | Laravel Blade | Server-side rendering |
 | ACF Composer 3.4 | Programmatic block registration |
-| Secure Custom Fields | Editable content |
+| Secure Custom Fields | Structured editorial content |
 | Tailwind CSS 4 | Responsive styling |
-| Vite 8 | Asset compilation |
+| CSS | Component styling and visual composition |
+| Vite 8 | Asset compilation and code splitting |
 | JavaScript | Frontend behavior |
 | Three.js 0.187 | WebGL rendering |
+| GLSL | Procedural fragment shader |
 | GSAP 3.15 | Animation coordination |
 | Lenis 1.3 | Smooth scrolling |
 | Composer | PHP dependencies |
@@ -92,7 +71,7 @@ All benchmarks are individual Lighthouse laboratory measurements, not aggregated
 
 ## Architecture
 
-The theme separates content definitions, presentation, server-side processing and frontend behavior.
+The theme separates content definitions, server-side processing, presentation and frontend behavior.
 
 Editable sections follow a three-layer structure:
 
@@ -105,8 +84,6 @@ resources/views/sections/gallery.blade.php
 - Block class: field definitions and content preparation.
 - Bridge template: connects the registered block to its section.
 - Section template: renders the presentation layer.
-
-### Content Management
 
 Content fields are registered programmatically through ACF Composer and Secure Custom Fields.
 
@@ -122,123 +99,129 @@ WordPress Editor
   Rendered HTML
 ```
 
-The content model supports text, images and repeatable fields for structured sections.
-
-Fallback content allows sections to render when optional fields have not been configured.
+The content model supports text, images and repeatable fields. Fallback content provides a functional presentation when optional editorial fields are empty.
 
 Field definitions and presentation logic remain version-controlled, while editorial content is managed through WordPress.
 
 ## Frontend Engineering
 
-### Procedural WebGL Lighting
+### Procedural WebGL Rendering
 
-The homepage hero uses a custom shader-based lighting effect implemented with Three.js.
+The homepage hero incorporates animated water-inspired caustics generated by a custom GLSL fragment shader and rendered through Three.js.
 
-The shader generates animated water-inspired caustics without requiring a prerecorded video or animated image texture.
+The lighting effect is calculated procedurally rather than delivered as a prerecorded video or animated texture.
 
 The rendering layer is independent of the primary HTML content and photography.
 
 Implementation characteristics:
 
-- Dynamic loading of the WebGL module.
-- Procedural fragment shader.
+- Dynamically imported WebGL module.
+- Custom procedural fragment shader.
 - Reduced internal rendering resolution.
 - Capped device pixel ratio.
 - Frame-rate control.
-- IntersectionObserver-based visibility tracking.
-- Rendering suspension when the document is hidden.
+- Viewport visibility tracking.
+- Document visibility handling.
 - Reduced-motion support.
 - Static presentation when WebGL initialization fails.
 
-The effect is decorative. Primary content and navigation do not depend on successful WebGL initialization.
+The WebGL effect is decorative. Content, navigation and primary interactions remain available independently of the rendering layer.
 
 ### Motion Architecture
 
-Frontend motion is implemented through dedicated JavaScript modules.
-
 GSAP coordinates animation updates, while Lenis provides smooth scrolling on supported desktop configurations.
 
-The implementation includes:
+The motion system includes:
 
+- Procedural water caustics.
+- Layered floating hero photography.
+- Pointer-driven hero parallax on supported devices.
 - Scroll-driven image parallax.
-- Layered hero image composition.
-- Viewport-aware organic background animations.
-- Visibility-aware animation execution.
-- Responsive motion behavior.
-- Reduced-motion support.
+- Independent column movement in editorial layouts.
+- Animated organic backgrounds.
+- Floating header transitions.
+- Mobile navigation transitions.
+- Sticky testimonial cards.
+- Component-level hover interactions.
 
-Animation behavior remains separated from content rendering and component styling.
+Animation behavior is separated from Blade templates and component styling.
 
-### Responsive Layout
+Visibility tracking and document visibility handling are used to limit unnecessary animation work.
 
-The editorial layout combines organic geometry, layered photography and centralized design constraints.
+### Frontend Modules
+
+| Module | Responsibility |
+| --- | --- |
+| oasis-hero.js | Hero animation and rendering initialization |
+| oasis-light.js | Procedural WebGL lighting |
+| experience-motion.js | Scroll-driven image and column movement |
+| smooth-scroll.js | Lenis and GSAP integration |
+| organic-backgrounds.js | Decorative background motion |
+| gallery-film.js | On-demand video playback |
+| contact-form.js | Asynchronous contact submission |
+| consent.js | Consent preferences and external service controls |
+
+### Responsive Composition
+
+The visual system combines editorial typography, layered photography, translucent surfaces and organic geometry.
 
 - Centralized container widths, gutters and section spacing.
-- Responsive hero composition.
-- Dedicated mobile image sources.
-- Floating header and mobile navigation.
+- Dedicated desktop and mobile hero compositions.
+- Responsive image sources.
 - Modular component styles.
-- Responsive editorial gallery.
-- Sticky testimonial cards.
+- Floating glass-inspired navigation.
+- Responsive editorial image grids.
+- Consistent section transitions.
+- Reduced-motion alternatives.
 
-The mobile hero uses a separate layout composition rather than proportionally scaling the desktop layout.
+The mobile hero uses a dedicated layout rather than proportionally scaling the desktop composition.
 
-### Gallery and Media
+## Media Architecture
 
-The gallery combines an editorial image grid with an integrated vertical video player.
+The gallery combines editable image collections, local fallback photography and an integrated vertical video player.
 
-- Dynamic image collections.
+- Responsive editorial image grid.
 - 44 fallback gallery photographs.
-- Optimized WebP imagery.
-- Responsive gallery layouts.
-- Lazy loading of below-the-fold images.
+- WebP image conversion and resizing.
+- Responsive hero image variants.
+- Lazy loading of below-the-fold photography.
+- Prioritized primary hero imagery.
 - H.264 video encoding.
-- Optimized WebP video posters.
+- WebP video posters.
 - Native playback controls.
-- Video source assignment on user interaction.
 
 Video players use `preload="none"` and defer source assignment until playback is requested.
 
 ## Performance Engineering
 
-Performance is addressed through the theme architecture rather than relying on a page builder or an additional caching plugin.
-
-The implementation includes:
+Performance considerations are integrated into the theme architecture and frontend implementation.
 
 - Server-rendered Blade templates.
+- No page-builder rendering layer.
 - Optimized WebP photography.
 - Responsive image delivery.
-- Prioritized primary hero imagery.
 - Deferred video loading.
 - Dynamic JavaScript imports.
 - Hashed production assets generated by Vite.
-- Modular frontend JavaScript.
-- Visibility-aware rendering.
 - Controlled WebGL rendering resolution.
+- Frame-rate control.
+- Visibility-aware animation execution.
 - Reduced-motion support.
-- Minimal WordPress plugin dependencies.
+- Modular frontend behavior.
 
-### Engineering Trade-offs
+Procedural graphics introduce additional JavaScript initialization and GPU workload. Rendering resolution, animation scheduling and visibility controls are used to manage this cost.
 
-Procedural rendering introduces additional JavaScript, GPU workload and initialization cost.
+Actual rendering performance depends on browser capabilities, hardware and device conditions.
 
-Dynamic loading and visibility-aware execution reduce unnecessary rendering work but do not eliminate the initial download and initialization cost.
-
-Rendering performance depends on browser capabilities, hardware and device conditions.
-
-The recorded Lighthouse results do not establish sustained performance across all devices.
-
-## Contact Form
+## Contact Backend
 
 The contact form uses a custom WordPress AJAX handler rather than an external form builder.
-
-The implementation includes:
 
 - Server-side input validation.
 - Input sanitization.
 - WordPress nonce verification.
 - Honeypot spam protection.
-- Asynchronous form submission.
+- Asynchronous submission.
 - Structured success and error responses.
 - Email delivery through the WordPress mail API.
 
@@ -251,10 +234,8 @@ The theme includes a custom consent interface for optional external services.
 - Persistent consent preferences.
 - Configurable optional consent categories.
 - Consent-controlled Google Maps embedding.
-- Reopening consent settings through the footer.
+- Consent settings accessible through the footer.
 - Dedicated legal page template.
-
-Meta Pixel activation is pending the final tracking configuration.
 
 The consent implementation does not constitute a guarantee of legal compliance.
 
@@ -274,14 +255,6 @@ resources/
     app.js
     editor.js
     core/
-      consent.js
-      contact-form.js
-      experience-motion.js
-      gallery-film.js
-      oasis-hero.js
-      oasis-light.js
-      organic-backgrounds.js
-      smooth-scroll.js
   images/
   views/
     blocks/
@@ -299,7 +272,7 @@ public/
   build/
 ```
 
-Generated production assets, environment configuration, WordPress database content and uploaded media are managed separately from the source repository.
+Generated production assets, environment configuration, WordPress database content and WordPress uploads are managed separately from the source repository.
 
 ## Local Development
 
@@ -331,7 +304,7 @@ Configure the local environment:
 cp .env.example .env
 ```
 
-Adjust the application URL and local Vite configuration to match the WordPress installation.
+Adjust the application URL and Vite configuration to match the WordPress installation.
 
 Start the development server:
 
@@ -347,7 +320,7 @@ npm run build
 
 Activate the theme through the WordPress administration panel.
 
-## Current Limitations
+## Integration Status and Limitations
 
 - External reservation system integration is pending.
 - Airbnb calendar synchronization is pending.
@@ -357,7 +330,7 @@ Activate the theme through the WordPress administration panel.
 - Accessibility and SEO audits identify remaining improvements.
 - WebGL rendering requires compatible browser and hardware support.
 - Real-user performance and sustained GPU workload have not been measured.
-- Uploaded media and database content are not distributed with the repository.
+- WordPress uploads and database content are not distributed with the repository.
 
 ## Author
 
