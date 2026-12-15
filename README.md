@@ -1,33 +1,355 @@
-# My Theme Booking - Custom WordPress Theme 🚧 Work in Progress
+# Lipovačka Oaza — Custom WordPress Theme
 
-A custom WordPress theme built with Sage (Roots), Tailwind CSS, and Vite, implementing a Figma design for a luxury villa rental.
+A custom WordPress theme for a private luxury villa rental, built from a Figma design using **Sage (Roots), Blade, Tailwind CSS v4, and Vite**.
 
+🔗 **Live site:** https://lipovackaoaza.com/
+⚡ **PageSpeed report:** https://pagespeed.web.dev/analysis/https-lipovackaoaza-com/tfus47lknz?form_factor=mobile
 
+![PageSpeed report](docs/pagespeed.png)
 
-## ✨ Features
+> **100 / 99 PageSpeed Performance — desktop / mobile**
+>
+> No caching plugin. No page builder. The performance comes primarily from the theme architecture, asset handling, image optimisation, and lean frontend implementation.
 
-- **Sage (Roots) architecture** with Laravel Blade templating
-- **Tailwind CSS** for utility-first, responsive styling
-- **Vite** for fast build and hot-reloading
-- **Custom header** with scroll-based animation (transparent to solid)
-- **Hero section** with gradient overlay and responsive text
-- **Figma to code** workflow: design implemented from a Figma template
-- **ACF (Advanced Custom Fields)** — editable content sections so clients can update titles/text without touching code
+---
 
-## 🛠️ Tech Stack
+## Overview
 
-| Tech | Purpose |
-| :--- | :--- |
-| WordPress | CMS |
-| Sage (Roots) | Theme starter |
-| Laravel Blade | Templating |
-| Tailwind CSS | Styling |
-| Vite | Build tool |
-| Composer | PHP dependencies |
-| Yarn | JS dependencies |
+Lipovačka Oaza is a custom WordPress website for a private luxury villa rental.
 
-## 🚀 Getting Started
+The project started from a **Figma design** and was implemented as a custom Sage theme rather than being built with a page builder.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/MajaMica/Custom-WordPress-Sage-Roots.git
+The main goals were:
+
+* faithfully translate the Figma design into a production WordPress theme
+* create reusable and editable content sections
+* keep the editing experience simple for the client
+* maintain a clean separation between PHP, Blade templates, and frontend assets
+* achieve strong Core Web Vitals without relying on a caching or optimisation plugin
+
+---
+
+## Results
+
+Performance was verified on the live production website using **Google PageSpeed Insights**.
+
+| Device  | Performance |
+| ------- | ----------: |
+| Desktop |     **100** |
+| Mobile  |      **99** |
+
+### Mobile performance
+
+Tested using **Moto G Power / Slow 4G throttling**:
+
+| Metric                   |    Result |
+| ------------------------ | --------: |
+| First Contentful Paint   | **1.1 s** |
+| Largest Contentful Paint | **2.3 s** |
+| Total Blocking Time      |  **0 ms** |
+| Cumulative Layout Shift  |     **0** |
+| Speed Index              | **1.4 s** |
+
+---
+
+## Key Features
+
+### Figma → Custom WordPress Theme
+
+The design was implemented from Figma as reusable Blade sections and components rather than being recreated with a page builder.
+
+### Editable Custom Blocks
+
+Page sections are implemented as PHP block classes under `app/Blocks`.
+
+The client can edit content such as text and images directly from the WordPress editor while the block structure and field definitions remain version-controlled in Git.
+
+### Built-in Fallbacks
+
+Each block includes sensible fallback content.
+
+If an editable field is empty, the template can still render a complete section instead of producing a broken or empty layout.
+
+Content priority:
+
+1. Value entered by the client
+2. Fallback defined in the Blade template
+3. ACF/SCF `default_value` when applicable
+
+Example:
+
+```php
+public function with(): array
+{
+    return [
+        'title' => get_field('title') ?: 'Default title',
+    ];
+}
+```
+
+### Responsive Hero
+
+The hero section includes:
+
+* responsive typography
+* gradient overlay
+* optimised hero imagery
+* responsive layout behaviour
+
+### Scroll-aware Header
+
+The header changes its appearance depending on scroll position:
+
+* transparent over the hero
+* solid/translucent after scrolling
+* fixed capsule-style variant on selected pages
+
+### Glassmorphism UI
+
+Subtle glassmorphism details are used for selected interface elements, including translucent surfaces, borders, and backdrop blur.
+
+### Video Section
+
+The video section uses:
+
+```html
+poster
+preload="metadata"
+```
+
+to avoid unnecessarily loading the full video during the initial page load.
+
+### Reservation Flow
+
+The site includes a reservation inquiry flow with a direct **WhatsApp shortcut** for contacting the property.
+
+### No Page Builder
+
+All major sections are implemented directly in Blade and styled with Tailwind CSS.
+
+---
+
+## Performance Approach
+
+No caching plugin is used.
+
+Performance was approached at the theme and frontend level:
+
+* images are served as **WebP** and resized to appropriate display dimensions
+* Vite generates hashed production assets
+* generated assets can therefore be cached efficiently by the browser
+* Tailwind generates only the utilities used by the project
+* below-the-fold images use lazy loading
+* the primary hero image is loaded eagerly when appropriate
+* frontend JavaScript is kept lightweight
+* markup is rendered server-side through Blade
+* unnecessary plugins and page-builder layers are avoided
+
+The goal was to make the website fast **by design**, rather than relying on a final optimisation layer to compensate for a heavy implementation.
+
+---
+
+## Tech Stack
+
+| Technology                     | Purpose                                       |
+| ------------------------------ | --------------------------------------------- |
+| **WordPress**                  | CMS                                           |
+| **Sage (Roots)**               | Theme architecture / starter                  |
+| **Laravel Blade**              | Templating                                    |
+| **Tailwind CSS v4**            | Styling                                       |
+| **Vite**                       | Asset bundling / development / HMR            |
+| **Acorn**                      | Laravel-style application layer for WordPress |
+| **ACF Composer**               | Code-based block architecture                 |
+| **Secure Custom Fields (SCF)** | Editable custom fields                        |
+| **Composer**                   | PHP dependencies                              |
+| **Yarn**                       | JavaScript dependencies                       |
+
+---
+
+## Why Secure Custom Fields (SCF)?
+
+SCF is the free, WordPress-maintained fork of Advanced Custom Fields and keeps the same `get_field()` API. This project uses it so the client gets an editable site without a paid license. This particular theme only needs simple text and image fields, so no Repeater or Gallery is used.
+
+---
+
+## Block Architecture
+
+Each editable section follows a simple three-file structure:
+
+```text
+app/
+└── Blocks/
+    └── BookingBanner.php
+
+resources/
+└── views/
+    ├── blocks/
+    │   └── booking-banner.blade.php
+    │
+    └── sections/
+        └── booking-banner.blade.php
+```
+
+### Responsibilities
+
+**Block class**
+
+```text
+app/Blocks/BookingBanner.php
+```
+
+Defines the block and its fields.
+
+**Bridge template**
+
+```text
+resources/views/blocks/booking-banner.blade.php
+```
+
+Connects the registered block with the corresponding section template.
+
+**Section template**
+
+```text
+resources/views/sections/booking-banner.blade.php
+```
+
+Contains the actual HTML structure and Tailwind classes.
+
+This keeps the block registration logic separate from the presentation layer.
+
+### Content Flow
+
+```text
+WordPress Editor
+       ↓
+     SCF
+       ↓
+  Block Class
+       ↓
+ Blade Section
+       ↓
+ Rendered HTML
+```
+
+When a field is empty:
+
+```text
+Client value
+     ↓
+if available → render it
+
+otherwise
+     ↓
+Blade fallback
+```
+
+This allows the frontend to remain functional even when optional content has not been entered.
+
+---
+
+## Project Structure
+
+```text
+app/
+├── Blocks/             # Custom block classes
+├── setup.php           # Theme setup and filters
+└── ...
+
+resources/
+├── css/
+│   └── app.css         # Tailwind entry
+├── js/
+│   └── app.js          # Frontend JavaScript
+├── images/             # Theme images
+└── views/
+    ├── blocks/         # Block bridge templates
+    ├── sections/       # Section markup
+    └── layouts/        # Base layouts
+
+public/
+└── build/              # Compiled Vite assets
+```
+
+> `public/build/` contains generated production assets and is not committed to the repository.
+
+---
+
+## Getting Started
+
+### Requirements
+
+* PHP 8.x
+* Node.js 18+
+* Composer
+* Yarn
+* Local WordPress installation
+* Secure Custom Fields (SCF)
+
+### Installation
+
+Clone the theme into:
+
+```text
+wp-content/themes/
+```
+
+```bash
+git clone https://github.com/MajaMica/Custom-WordPress-Sage-Roots.git
+
+cd Custom-WordPress-Sage-Roots
+
+composer install
+
+yarn install
+```
+
+### Development
+
+Start the Vite development environment:
+
+```bash
+yarn dev
+```
+
+Build production assets:
+
+```bash
+yarn build
+```
+
+Then activate the theme from:
+
+**WordPress → Appearance → Themes**
+
+---
+
+## Development Workflow
+
+The project uses Git for version control and Vite for the frontend development workflow.
+
+A typical development cycle is:
+
+```text
+Figma
+  ↓
+Blade / Tailwind implementation
+  ↓
+SCF editable fields
+  ↓
+Local development
+  ↓
+Vite production build
+  ↓
+WordPress deployment
+  ↓
+PageSpeed / Core Web Vitals verification
+```
+
+This keeps the design, theme code, editable content structure, and compiled frontend assets separated and maintainable.
+
+---
+
+## License
+
+Code is released under the MIT license. Client content (text, images, branding) is not included in that license and remains the property of the client.
