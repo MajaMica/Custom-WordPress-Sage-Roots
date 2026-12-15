@@ -1,355 +1,287 @@
 # Lipovačka Oaza — Custom WordPress Theme
 
-A custom WordPress theme for a private luxury villa rental, built from a Figma design using **Sage (Roots), Blade, Tailwind CSS v4, and Vite**.
+A custom WordPress theme for a private villa rental, implemented from a Figma design using Sage (Roots), Laravel Blade, Tailwind CSS and Vite.
 
-🔗 **Live site:** https://lipovackaoaza.com/
-⚡ **PageSpeed report:** https://pagespeed.web.dev/analysis/https-lipovackaoaza-com/tfus47lknz?form_factor=mobile
+The project focuses on maintainable architecture, editable content, frontend performance and custom interactions without relying on a page builder.
 
-![PageSpeed report](docs/pagespeed.png)
+**Live website:** [lipovackaoaza.com](https://lipovackaoaza.com/)
 
-> **100 / 99 PageSpeed Performance — desktop / mobile**
->
-> No caching plugin. No page builder. The performance comes primarily from the theme architecture, asset handling, image optimisation, and lean frontend implementation.
+**Performance:** [Run a live PageSpeed audit](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Flipovackaoaza.com%2F)
 
----
+## Production Performance
 
-## Overview
+Mobile Lighthouse results recorded on December 15, 2026.
 
-Lipovačka Oaza is a custom WordPress website for a private luxury villa rental.
+| Category | Score |
+| --- | ---: |
+| Performance | 100 |
+| Accessibility | 86 |
+| Best Practices | 100 |
+| SEO | 92 |
 
-The project started from a **Figma design** and was implemented as a custom Sage theme rather than being built with a page builder.
+Test environment: Lighthouse 13.8.0, emulated Moto G Power, Slow 4G throttling.
 
-The main goals were:
+| Metric | Previous benchmark | Latest benchmark |
+| --- | ---: | ---: |
+| Performance | 99 | 100 |
+| First Contentful Paint | 1.1 s | 1.1 s |
+| Largest Contentful Paint | 2.3 s | 1.4 s |
+| Total Blocking Time | 0 ms | 0 ms |
+| Cumulative Layout Shift | 0 | 0 |
+| Speed Index | 1.4 s | 1.3 s |
 
-* faithfully translate the Figma design into a production WordPress theme
-* create reusable and editable content sections
-* keep the editing experience simple for the client
-* maintain a clean separation between PHP, Blade templates, and frontend assets
-* achieve strong Core Web Vitals without relying on a caching or optimisation plugin
+The latest mobile benchmark was recorded after introducing smooth scrolling, animated backgrounds, on-demand video playback and privacy controls.
 
----
+### Previous Benchmark
 
-## Results
+![Previous PageSpeed benchmark](docs/pagespeed.png)
 
-Performance was verified on the live production website using **Google PageSpeed Insights**.
+Previously recorded performance scores: 100 desktop / 99 mobile.
 
-| Device  | Performance |
-| ------- | ----------: |
-| Desktop |     **100** |
-| Mobile  |      **99** |
+These are Lighthouse laboratory measurements, not aggregated real-user metrics. Field data was unavailable at the time of testing.
 
-### Mobile performance
+## Technology Stack
 
-Tested using **Moto G Power / Slow 4G throttling**:
+| Technology | Responsibility |
+| --- | --- |
+| WordPress | Content management |
+| Sage (Roots) | Theme architecture |
+| Acorn | Application layer |
+| PHP | Server-side logic |
+| Laravel Blade | Server-side rendering |
+| ACF Composer | Programmatic block registration |
+| Secure Custom Fields | Editable content |
+| Tailwind CSS 4 | Responsive styling |
+| Vite 8 | Asset compilation and development |
+| JavaScript | Frontend interactions |
+| Lenis | Smooth scrolling |
+| Composer | PHP dependencies |
+| npm | JavaScript dependencies |
+| DDEV | Local development |
 
-| Metric                   |    Result |
-| ------------------------ | --------: |
-| First Contentful Paint   | **1.1 s** |
-| Largest Contentful Paint | **2.3 s** |
-| Total Blocking Time      |  **0 ms** |
-| Cumulative Layout Shift  |     **0** |
-| Speed Index              | **1.4 s** |
+## Architecture
 
----
+The theme separates content definitions, presentation, server-side processing and frontend behavior.
 
-## Key Features
-
-### Figma → Custom WordPress Theme
-
-The design was implemented from Figma as reusable Blade sections and components rather than being recreated with a page builder.
-
-### Editable Custom Blocks
-
-Page sections are implemented as PHP block classes under `app/Blocks`.
-
-The client can edit content such as text and images directly from the WordPress editor while the block structure and field definitions remain version-controlled in Git.
-
-### Built-in Fallbacks
-
-Each block includes sensible fallback content.
-
-If an editable field is empty, the template can still render a complete section instead of producing a broken or empty layout.
-
-Content priority:
-
-1. Value entered by the client
-2. Fallback defined in the Blade template
-3. ACF/SCF `default_value` when applicable
-
-Example:
-
-```php
-public function with(): array
-{
-    return [
-        'title' => get_field('title') ?: 'Default title',
-    ];
-}
-```
-
-### Responsive Hero
-
-The hero section includes:
-
-* responsive typography
-* gradient overlay
-* optimised hero imagery
-* responsive layout behaviour
-
-### Scroll-aware Header
-
-The header changes its appearance depending on scroll position:
-
-* transparent over the hero
-* solid/translucent after scrolling
-* fixed capsule-style variant on selected pages
-
-### Glassmorphism UI
-
-Subtle glassmorphism details are used for selected interface elements, including translucent surfaces, borders, and backdrop blur.
-
-### Video Section
-
-The video section uses:
-
-```html
-poster
-preload="metadata"
-```
-
-to avoid unnecessarily loading the full video during the initial page load.
-
-### Reservation Flow
-
-The site includes a reservation inquiry flow with a direct **WhatsApp shortcut** for contacting the property.
-
-### No Page Builder
-
-All major sections are implemented directly in Blade and styled with Tailwind CSS.
-
----
-
-## Performance Approach
-
-No caching plugin is used.
-
-Performance was approached at the theme and frontend level:
-
-* images are served as **WebP** and resized to appropriate display dimensions
-* Vite generates hashed production assets
-* generated assets can therefore be cached efficiently by the browser
-* Tailwind generates only the utilities used by the project
-* below-the-fold images use lazy loading
-* the primary hero image is loaded eagerly when appropriate
-* frontend JavaScript is kept lightweight
-* markup is rendered server-side through Blade
-* unnecessary plugins and page-builder layers are avoided
-
-The goal was to make the website fast **by design**, rather than relying on a final optimisation layer to compensate for a heavy implementation.
-
----
-
-## Tech Stack
-
-| Technology                     | Purpose                                       |
-| ------------------------------ | --------------------------------------------- |
-| **WordPress**                  | CMS                                           |
-| **Sage (Roots)**               | Theme architecture / starter                  |
-| **Laravel Blade**              | Templating                                    |
-| **Tailwind CSS v4**            | Styling                                       |
-| **Vite**                       | Asset bundling / development / HMR            |
-| **Acorn**                      | Laravel-style application layer for WordPress |
-| **ACF Composer**               | Code-based block architecture                 |
-| **Secure Custom Fields (SCF)** | Editable custom fields                        |
-| **Composer**                   | PHP dependencies                              |
-| **Yarn**                       | JavaScript dependencies                       |
-
----
-
-## Why Secure Custom Fields (SCF)?
-
-SCF is the free, WordPress-maintained fork of Advanced Custom Fields and keeps the same `get_field()` API. This project uses it so the client gets an editable site without a paid license. This particular theme only needs simple text and image fields, so no Repeater or Gallery is used.
-
----
-
-## Block Architecture
-
-Each editable section follows a simple three-file structure:
-
-```text
-app/
-└── Blocks/
-    └── BookingBanner.php
-
-resources/
-└── views/
-    ├── blocks/
-    │   └── booking-banner.blade.php
-    │
-    └── sections/
-        └── booking-banner.blade.php
-```
-
-### Responsibilities
-
-**Block class**
+Each editable section follows a three-layer structure:
 
 ```text
 app/Blocks/BookingBanner.php
-```
-
-Defines the block and its fields.
-
-**Bridge template**
-
-```text
 resources/views/blocks/booking-banner.blade.php
-```
-
-Connects the registered block with the corresponding section template.
-
-**Section template**
-
-```text
 resources/views/sections/booking-banner.blade.php
 ```
 
-Contains the actual HTML structure and Tailwind classes.
+- Block class: field definitions and content preparation.
+- Bridge template: connects the registered block to its section.
+- Section template: renders the presentation layer.
 
-This keeps the block registration logic separate from the presentation layer.
+### Content Management
 
-### Content Flow
+Content fields are registered programmatically through ACF Composer and Secure Custom Fields.
 
 ```text
 WordPress Editor
-       ↓
-     SCF
-       ↓
+       |
+      SCF
+       |
   Block Class
-       ↓
- Blade Section
-       ↓
- Rendered HTML
+       |
+  Blade Section
+       |
+  Rendered HTML
 ```
 
-When a field is empty:
+The content model includes text, images and repeatable fields for galleries and other structured sections.
 
-```text
-Client value
-     ↓
-if available → render it
+Fallback content allows sections to render when optional fields have not been configured.
 
-otherwise
-     ↓
-Blade fallback
-```
+Field definitions and presentation logic remain version-controlled, while editorial content is managed through WordPress.
 
-This allows the frontend to remain functional even when optional content has not been entered.
+## Frontend Implementation
 
----
+### Layout and Navigation
+
+- Responsive layouts implemented from Figma.
+- Centralized container widths, gutters and section spacing.
+- Scroll-aware floating header.
+- Animated mobile navigation.
+- Modular component styles.
+- Sticky testimonial cards.
+
+### Motion Architecture
+
+Frontend motion is implemented through dedicated JavaScript modules.
+
+- Lenis-based smooth scrolling.
+- IntersectionObserver-based visibility tracking.
+- Viewport-aware organic background animations.
+- Animation suspension when the document is hidden.
+- Reduced-motion support.
+
+Animation behavior is separated from content rendering and styling.
+
+### Gallery and Video
+
+The gallery combines an editorial image grid with an integrated vertical video player.
+
+- Dynamic image collections.
+- Responsive gallery layouts.
+- Fallback photography.
+- Optimized WebP poster images.
+- H.264 video encoding.
+- Video source assignment on user interaction.
+- Native playback controls.
+
+The new video players use `preload="none"` and defer video source assignment until playback is requested.
+
+## Performance Engineering
+
+Performance is addressed through the theme architecture rather than relying on a page builder or an additional caching plugin.
+
+The implementation includes:
+
+- Server-rendered Blade templates.
+- Optimized WebP theme imagery.
+- Lazy loading for below-the-fold images.
+- Eager loading of primary hero imagery where appropriate.
+- Deferred video loading.
+- Hashed production assets generated by Vite.
+- Modular frontend JavaScript.
+- Visibility-aware animation execution.
+- Reduced-motion support.
+- Minimal WordPress plugin dependencies.
+
+## Contact Form
+
+The contact form uses a custom WordPress AJAX handler rather than an external form builder.
+
+The implementation includes:
+
+- Server-side input validation.
+- Input sanitization.
+- WordPress nonce verification.
+- Honeypot spam protection.
+- Asynchronous form submission.
+- Structured success and error responses.
+- Email delivery through the WordPress mail API.
+
+Email delivery has been verified in the local development environment.
+
+## Privacy Controls
+
+The theme includes a custom consent interface for optional external services.
+
+- Persistent consent preferences.
+- Configurable optional consent categories.
+- Consent-controlled Google Maps embedding.
+- Reopening consent settings through the footer.
+- Dedicated legal page template.
+
+Meta Pixel activation is pending the final tracking configuration.
+
+The consent implementation does not constitute a guarantee of legal compliance.
 
 ## Project Structure
 
 ```text
 app/
-├── Blocks/             # Custom block classes
-├── setup.php           # Theme setup and filters
-└── ...
+  Blocks/
+  contact.php
+  setup.php
 
 resources/
-├── css/
-│   └── app.css         # Tailwind entry
-├── js/
-│   └── app.js          # Frontend JavaScript
-├── images/             # Theme images
-└── views/
-    ├── blocks/         # Block bridge templates
-    ├── sections/       # Section markup
-    └── layouts/        # Base layouts
+  css/
+    app.css
+    components/
+  js/
+    app.js
+    core/
+      consent.js
+      contact-form.js
+      gallery-film.js
+      organic-backgrounds.js
+      smooth-scroll.js
+  images/
+  views/
+    blocks/
+    components/
+    layouts/
+    sections/
+    template-legal.blade.php
+
+docs/
+  pagespeed.png
 
 public/
-└── build/              # Compiled Vite assets
+  build/
 ```
 
-> `public/build/` contains generated production assets and is not committed to the repository.
+Generated production assets, environment configuration, WordPress database content and uploaded media are managed separately from the source repository.
 
----
-
-## Getting Started
+## Local Development
 
 ### Requirements
 
-* PHP 8.x
-* Node.js 18+
-* Composer
-* Yarn
-* Local WordPress installation
-* Secure Custom Fields (SCF)
+- Existing WordPress installation.
+- PHP version compatible with the Composer dependencies.
+- Composer.
+- Node.js `^20.19.0 || >=22.12.0`.
+- npm.
+- Secure Custom Fields.
 
 ### Installation
 
-Clone the theme into:
+Clone the repository into the WordPress themes directory.
 
-```text
-wp-content/themes/
-```
-
-```bash
+```sh
 git clone https://github.com/MajaMica/Custom-WordPress-Sage-Roots.git
 
 cd Custom-WordPress-Sage-Roots
 
 composer install
-
-yarn install
+npm ci
 ```
 
-### Development
+Configure the local environment:
 
-Start the Vite development environment:
-
-```bash
-yarn dev
+```sh
+cp .env.example .env
 ```
 
-Build production assets:
+Adjust the application URL and local Vite configuration to match the WordPress installation.
 
-```bash
-yarn build
+Start the development server:
+
+```sh
+npm run dev
 ```
 
-Then activate the theme from:
+Generate production assets:
 
-**WordPress → Appearance → Themes**
-
----
-
-## Development Workflow
-
-The project uses Git for version control and Vite for the frontend development workflow.
-
-A typical development cycle is:
-
-```text
-Figma
-  ↓
-Blade / Tailwind implementation
-  ↓
-SCF editable fields
-  ↓
-Local development
-  ↓
-Vite production build
-  ↓
-WordPress deployment
-  ↓
-PageSpeed / Core Web Vitals verification
+```sh
+npm run build
 ```
 
-This keeps the design, theme code, editable content structure, and compiled frontend assets separated and maintainable.
+Activate the theme through the WordPress administration panel.
 
----
+## Current Limitations
+
+- External reservation system integration is pending.
+- Airbnb calendar synchronization is pending.
+- Meta Pixel activation requires final configuration.
+- Production email delivery requires confirmation.
+- Legal content requires client approval.
+- Accessibility and SEO audits identify remaining improvements.
+- Uploaded media and database content are not distributed with the repository.
+
+## Author
+
+Marija Dogandžić
+
+Senior Full-Stack Developer
+
+[Portfolio](https://zencodelab.dev/) | [GitHub](https://github.com/MajaMica)
 
 ## License
 
-Code is released under the MIT license. Client content (text, images, branding) is not included in that license and remains the property of the client.
+Code is released under the MIT license. Client content, including photography, text and branding, is excluded from this license.
