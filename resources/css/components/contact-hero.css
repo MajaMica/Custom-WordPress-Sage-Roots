@@ -1,0 +1,75 @@
+.oaza-contact-hero {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 85% 20%,
+            rgb(169 187 153 / 32%),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 10% 15%,
+            rgb(229 214 175 / 30%),
+            transparent 48%
+        ),
+        linear-gradient(
+            180deg,
+            #f2f0e5 0%,
+            #f7f7ef 65%,
+            #fff 100%
+        );
+}
+
+.oaza-contact-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+    padding-top: clamp(140px, 12vw, 190px);
+    padding-bottom: clamp(24px, 4vw, 64px);
+}
+
+.oaza-contact-hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+.oaza-contact-hero .oaza-closing__title {
+    max-width: 780px;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+}
+
+.oaza-contact-hero .oaza-closing__description {
+    max-width: 520px;
+}
+
+.oaza-contact-hero .oaza-closing__image {
+    aspect-ratio: 16 / 10;
+    border-radius: 80px 32px 100px 38px;
+}
+
+.oaza-contact-hero .oaza-closing__image img {
+    object-position: center;
+    filter: none;
+}
+
+@media (max-width: 767px) {
+    .oaza-contact-hero__layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-top: 124px;
+        padding-bottom: 24px;
+    }
+
+    .oaza-contact-hero .oaza-closing__title {
+        font-size: clamp(2.8rem, 10vw, 4.5rem);
+    }
+
+    .oaza-contact-hero .oaza-closing__description {
+        margin-top: 20px;
+    }
+
+    .oaza-contact-hero .oaza-closing__image {
+        border-radius: 48px 24px 64px 28px;
+    }
+}

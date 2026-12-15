@@ -1,22 +1,49 @@
-{{-- Amenities section: 4 key features --}}
-<section data-organic="amenities" class="section">
+<section data-organic="amenities" class="section oaza-amenities">
   <div class="site-container">
 
-    {{-- Mobile: 2x2 grid | Desktop: centered flex row --}}
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+    <div class="oaza-amenities__heading">
+      <p class="oaza-amenities__eyebrow">Prostor za vaš mir</p>
+      <h2>Udobnost <em>bez kompromisa.</em></h2>
+    </div>
+
+    <div class="oaza-amenities__grid">
       @foreach($pogodnosti as $pogodnost)
-        <div class="oaza-amenity flex flex-col items-center text-center xl:flex-row xl:text-left gap-3 xl:gap-4">
-          <div class="flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#EAF0EA] flex items-center justify-center text-2xl shadow-sm">
-            {{ $pogodnost['ikonica'] ?: '⭐' }}
+        <div class="oaza-amenity">
+          <div class="oaza-amenity__icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.35"
+                 stroke-linecap="round" stroke-linejoin="round">
+              @switch($pogodnost['ikonica'] ?? '')
+                @case('💦')
+                @case('waves')
+                  <path d="M2 6c3-4 7 4 10 0s7 4 10 0M2 12c3-4 7 4 10 0s7 4 10 0M2 18c3-4 7 4 10 0s7 4 10 0"/>
+                  @break
+
+                @case('🔥')
+                @case('flame')
+                  <path d="M12 22c-4 0-7-3-7-7 0-3 2-6 5-9 0 4 2 5 2 5 3-3 3-6 2-9 4 4 6 8 6 13 0 4-3 7-8 7Z"/>
+                  <path d="M12 22c-4-2-3-6 0-9 3 3 4 7 0 9Z"/>
+                  @break
+
+                @case('🛏️')
+                @case('bed')
+                  <path d="M3 19V5M21 19v-7a3 3 0 0 0-3-3H3M3 16h18M3 9h6v7"/>
+                  @break
+
+                @case('👥')
+                @case('users')
+                  <circle cx="9" cy="7" r="3"/>
+                  <path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6M19 13a5 5 0 0 1 3 5v3"/>
+                  @break
+
+                @default
+                  <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>
+              @endswitch
+            </svg>
           </div>
-          <div>
-            <h3 class="text-sm lg:text-lg font-extrabold text-[#354F3B] leading-tight">
-              {{ $pogodnost['naslov'] }}
-            </h3>
-            <p class="text-xs lg:text-sm text-[#727971] mt-0.5">
-              {{ $pogodnost['opis'] }}
-            </p>
-          </div>
+
+          <h3>{{ $pogodnost['naslov'] }}</h3>
+          <p>{{ $pogodnost['opis'] }}</p>
         </div>
       @endforeach
     </div>

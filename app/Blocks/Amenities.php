@@ -25,10 +25,10 @@ class Amenities extends Block
     protected function defaultPogodnosti(): array
     {
         return [
-            ['ikonica' => '💦', 'naslov' => 'Privatni jacuzzi', 'opis' => 'Topla voda, ceo dan'],
-            ['ikonica' => '🔥', 'naslov' => 'Finska sauna', 'opis' => 'Za potpuno opuštanje'],
-            ['ikonica' => '🛏️', 'naslov' => '2 spavaće sobe', 'opis' => 'Odvojeni prostori'],
-            ['ikonica' => '👥', 'naslov' => 'Do 6 osoba', 'opis' => 'Idealno za grupe'],
+            ['ikonica' => '💦', 'naslov' => 'Privatni jacuzzi', 'opis' => 'Trenuci samo za vas'],
+            ['ikonica' => '🔥', 'naslov' => 'Finska sauna', 'opis' => 'Vreme za opuštanje'],
+            ['ikonica' => '🛏️', 'naslov' => 'Dve spavaće sobe', 'opis' => 'Udobnost i privatnost'],
+            ['ikonica' => '👥', 'naslov' => 'Do šest osoba', 'opis' => 'Zajedno, u svom ritmu'],
         ];
     }
 

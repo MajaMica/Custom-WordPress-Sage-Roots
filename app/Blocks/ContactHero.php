@@ -60,20 +60,20 @@ class ContactHero extends Block
 
         $contactHero
             ->addImage('image', [
-                'label' => 'Pozadinska slika',
+                'label' => 'Fotografija',
                 'return_format' => 'array',
                 'preview_size' => 'medium',
-                'instructions' => 'Preporuka: široka slika (min. 1920x600).',
+                'instructions' => 'Preporuka: horizontalna fotografija u odnosu 16:10.',
             ])
             ->addText('naslov', [
                 'label' => 'Naslov',
-                'default_value' => 'Rezervišite svoj boravak',
+                'default_value' => 'Vaš odmor počinje razgovorom.',
             ])
             ->addTextarea('podnaslov', [
                 'label' => 'Podnaslov',
                 'rows' => 2,
                 'new_lines' => 'br',
-                'default_value' => 'Recite nam kakav odmor priželjkujete — mi ćemo se pobrinuti za ostalo.',
+                'default_value' => 'Recite nam kakav boravak priželjkujete. Tu smo za vaša pitanja, dogovor oko termina i sve detalje vašeg odmora.',
             ]);
 
         return $contactHero->build();
@@ -86,8 +86,8 @@ class ContactHero extends Block
     {
         return [
             'image'     => get_field('image') ?: null,
-            'naslov'    => get_field('naslov') ?: 'Rezervišite svoj boravak',
-            'podnaslov' => get_field('podnaslov') ?: 'Recite nam kakav odmor priželjkujete — mi ćemo se pobrinuti za ostalo.',
+            'naslov'    => get_field('naslov') ?: 'Vaš odmor počinje razgovorom.',
+            'podnaslov' => get_field('podnaslov') ?: 'Recite nam kakav boravak priželjkujete. Tu smo za vaša pitanja, dogovor oko termina i sve detalje vašeg odmora.',
         ];
     }
 }

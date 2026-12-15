@@ -9,7 +9,7 @@ class Gallery extends Block
 {
     public $name = 'Gallery Sekcija';
     public $slug = 'gallery';
-    public $description = 'Galerija — 1 velika i 2 male slike.';
+    public $description = 'Editorial prikaz iskustva boravka.';
     public $category = 'formatting';
     public $icon = 'format-gallery';
     public $keywords = ['gallery', 'galerija', 'slike'];
@@ -18,28 +18,28 @@ class Gallery extends Block
     public function with(): array
     {
         return [
-            'eyebrow'          => get_field('eyebrow') ?: 'Pogledaj izbliza',
-            'naslov'           => get_field('naslov') ?: 'Svaki kutak Oaze, vaš za istraživanje',
-            'cta_tekst'        => get_field('cta_tekst') ?: 'Pogledaj cijelu vilu',
-            'cta_link'         => get_field('cta_link') ?: ['url' => '#tour', 'title' => 'Pogledaj cijelu vilu'],
+            'eyebrow'          => get_field('eyebrow') ?: 'Vreme koje pripada vama',
+            'naslov'           => get_field('naslov') ?: 'Uživajte u malim stvarima.',
+            'cta_tekst'        => get_field('cta_tekst') ?: 'Istražite galeriju',
+            'cta_link'         => get_field('cta_link') ?: ['url' => home_url('/galerija/'), 'title' => 'Istražite galeriju'],
 
             'velika_slika'     => get_field('velika_slika') ?: null,
-            'velika_badge'     => get_field('velika_badge') ?: 'Pogled na bazen',
-            'velika_naslov'    => get_field('velika_naslov') ?: 'Dvorište i bazen',
-            'velika_opis'      => get_field('velika_opis') ?: 'Privatni bazen sa osvetljenjem, natkrivena terasa i prostor za opuštanje.',
-            'velika_features'  => get_field('velika_features') ?: '80 m², Roštilj, Ležaljke',
+            'velika_badge'     => get_field('velika_badge') ?: 'Dnevni boravak',
+            'velika_naslov'    => get_field('velika_naslov') ?: 'Večeri bez žurbe.',
+            'velika_opis'      => get_field('velika_opis') ?: 'Udobnost doma, omiljeni film i vreme provedeno sa dragim ljudima.',
+            'velika_features'  => get_field('velika_features') ?: 'Netflix, Dnevni boravak',
 
             'mala_1_slika'     => get_field('mala_1_slika') ?: null,
-            'mala_1_badge'     => get_field('mala_1_badge') ?: 'Kupatilo',
-            'mala_1_naslov'    => get_field('mala_1_naslov') ?: 'Moderno kupatilo',
-            'mala_1_opis'      => get_field('mala_1_opis') ?: 'Elegantno kupatilo sa tušem i pažljivo biranim detaljima.',
-            'mala_1_features'  => get_field('mala_1_features') ?: '10 m², Tuš kabina',
+            'mala_1_badge'     => get_field('mala_1_badge') ?: 'Kuhinja',
+            'mala_1_naslov'    => get_field('mala_1_naslov') ?: 'Jutra u svom ritmu.',
+            'mala_1_opis'      => get_field('mala_1_opis') ?: 'Jutarnja kafa, zajednički doručak i dan koji počinje bez žurbe.',
+            'mala_1_features'  => get_field('mala_1_features') ?: 'Kuhinja, Trpezarija',
 
             'mala_2_slika'     => get_field('mala_2_slika') ?: null,
-            'mala_2_badge'     => get_field('mala_2_badge') ?: 'Spavaća soba',
-            'mala_2_naslov'    => get_field('mala_2_naslov') ?: 'Glavna spavaća soba',
-            'mala_2_opis'      => get_field('mala_2_opis') ?: 'Prostrana soba sa bračnim krevetom i pogledom na dvorište.',
-            'mala_2_features'  => get_field('mala_2_features') ?: '25 m², Bračni krevet',
+            'mala_2_badge'     => get_field('mala_2_badge') ?: 'Wellness',
+            'mala_2_naslov'    => get_field('mala_2_naslov') ?: 'Toplina koja opušta.',
+            'mala_2_opis'      => get_field('mala_2_opis') ?: 'Prepustite se toplini finske saune i odvojite trenutak samo za sebe.',
+            'mala_2_features'  => get_field('mala_2_features') ?: 'Finska sauna',
         ];
     }
 
@@ -53,34 +53,34 @@ class Gallery extends Block
             ->addText('cta_tekst', ['label' => 'Tekst dugmeta'])
             ->addLink('cta_link', ['label' => 'Link dugmeta'])
 
-            ->addMessage('Velika slika', 'Prva, velika kartica (puna širina).')
+            ->addMessage('Velika slika', 'Horizontalna fotografija dnevnog boravka.')
             ->addImage('velika_slika', ['label' => 'Slika', 'return_format' => 'array', 'preview_size' => 'medium'])
             ->addText('velika_badge', ['label' => 'Badge (gore levo)'])
             ->addText('velika_naslov', ['label' => 'Naslov'])
             ->addTextarea('velika_opis', ['label' => 'Opis', 'rows' => 2])
             ->addText('velika_features', [
                 'label' => 'Kratke oznake (odvojene zarezom)',
-                'instructions' => 'Npr: 80 m², Roštilj, Ležaljke',
+                'instructions' => 'Npr: Netflix, Dnevni boravak',
             ])
 
-            ->addMessage('Mala slika 1', 'Druga kartica (levo u gridu).')
+            ->addMessage('Mala slika 1', 'Horizontalna fotografija kuhinje.')
             ->addImage('mala_1_slika', ['label' => 'Slika', 'return_format' => 'array', 'preview_size' => 'medium'])
             ->addText('mala_1_badge', ['label' => 'Badge (gore levo)'])
             ->addText('mala_1_naslov', ['label' => 'Naslov'])
             ->addTextarea('mala_1_opis', ['label' => 'Opis', 'rows' => 2])
             ->addText('mala_1_features', [
                 'label' => 'Kratke oznake',
-                'instructions' => 'Npr: 10 m², Tuš kabina',
+                'instructions' => 'Npr: Kuhinja, Trpezarija',
             ])
 
-            ->addMessage('Mala slika 2', 'Treća kartica (desno u gridu).')
+            ->addMessage('Mala slika 2', 'Vertikalna fotografija saune.')
             ->addImage('mala_2_slika', ['label' => 'Slika', 'return_format' => 'array', 'preview_size' => 'medium'])
             ->addText('mala_2_badge', ['label' => 'Badge (gore levo)'])
             ->addText('mala_2_naslov', ['label' => 'Naslov'])
             ->addTextarea('mala_2_opis', ['label' => 'Opis', 'rows' => 2])
             ->addText('mala_2_features', [
                 'label' => 'Kratke oznake',
-                'instructions' => 'Npr: 25 m², Bračni krevet',
+                'instructions' => 'Npr: Finska sauna',
             ]);
 
         return $block->build();

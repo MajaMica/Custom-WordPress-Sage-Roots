@@ -3,6 +3,11 @@
 @import "./components/contact-form.css";
 @import "./components/organic-backgrounds.css";
 @import "./components/gallery.css";
+@import "./components/experience.css";
+@import "./components/closing.css";
+@import "./components/contact-hero.css";
+@import "./components/header.css";
+@import "./components/oasis-hero.css";
 @import "./components/about.css";
 @import "./components/footer.css";
 @import "./components/home.css";
@@ -15,6 +20,10 @@
     --site-width: 1600px;
     --site-gutter: clamp(20px, 4.5vw, 64px);
     --section-spacing: clamp(48px, 5vw, 80px);
+}
+
+body.home {
+    --site-background: #f6f4eb;
 }
 
 #main {

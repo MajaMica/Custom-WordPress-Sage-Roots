@@ -48,15 +48,15 @@
           <a href="{{ $url }}" target="_blank" rel="noopener"
              class="oaza-social-photo group relative aspect-square overflow-hidden rounded-2xl">
             <img src="{{ $item['slika']['url'] }}" alt="Instagram {{ $handle }}"
-                 class="gallery-image w-full h-full object-cover" />
+                 loading="lazy" decoding="async" class="gallery-image w-full h-full object-cover" />
           </a>
         @endforeach
       @else
-        @foreach(['hero-vila.webp','bathroom.webp','bedroom.webp','bedroom1.webp','livingroom.webp','hero-vila.webp'] as $slika)
+        @foreach(['coffee-and-flowers.webp','burgundy-bedroom.webp','sauna-interior.webp','living-room-flowers.webp','bedside-lamp.webp','dining-room-detail.webp'] as $slika)
           <a href="{{ $url }}" target="_blank" rel="noopener"
              class="oaza-social-photo group relative aspect-square overflow-hidden rounded-2xl">
             <img src="@asset('resources/images/' . $slika)" alt="Instagram {{ $handle }}"
-                 class="gallery-image w-full h-full object-cover" />
+                 loading="lazy" decoding="async" class="gallery-image w-full h-full object-cover" />
           </a>
         @endforeach
       @endif

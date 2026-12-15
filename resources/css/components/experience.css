@@ -1,0 +1,187 @@
+.gallery-showcase {
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgb(232 232 215 / 35%) 40%,
+        transparent
+    );
+}
+
+.experience-heading {
+    margin-bottom: clamp(36px, 5vw, 72px);
+}
+
+.experience-eyebrow {
+    color: #687c5e;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.experience-heading h2 {
+    max-width: 800px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    color: #304b38;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+}
+
+.experience-column {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4vw, 64px);
+    min-width: 0;
+}
+
+.experience-column--offset {
+    padding-top: clamp(40px, 7vw, 110px);
+}
+
+.experience-item {
+    margin: 0;
+    min-width: 0;
+}
+
+.experience-image {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 32px 48px 28px 42px;
+    background: #e4e7da;
+    border: 1px solid rgb(255 255 255 / 85%);
+    box-shadow:
+        0 4px 12px rgb(35 54 39 / 5%),
+        0 18px 40px rgb(35 54 39 / 9%),
+        0 36px 80px rgb(104 124 94 / 8%);
+}
+
+.experience-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow:
+        inset 2px 2px 3px rgb(255 249 225 / 85%),
+        inset -1px -1px 2px rgb(223 232 208 / 45%),
+        inset 8px 8px 24px rgb(255 244 210 / 8%);
+}
+
+.experience-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.experience-image--living {
+    aspect-ratio: 16 / 10;
+    border-radius: 32px 52px 28px 44px;
+}
+
+.experience-image--living img {
+    filter: brightness(1.12);
+}
+
+.experience-image--kitchen {
+    aspect-ratio: 16 / 9;
+    border-radius: 44px 28px 48px 30px;
+}
+
+.experience-image--kitchen img {
+    filter: brightness(1.08);
+}
+
+.experience-image--sauna {
+    aspect-ratio: 9 / 14;
+    border-radius: 48px 30px 52px 28px;
+}
+
+.experience-item figcaption {
+    padding-top: clamp(18px, 2vw, 28px);
+}
+
+.experience-item figcaption span {
+    display: block;
+    color: #687c5e;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.experience-item h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.6rem, 2.6vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    color: #304b38;
+}
+
+.experience-item p {
+    max-width: 480px;
+    margin-top: 10px;
+    font-size: clamp(.875rem, 1.1vw, 1rem);
+    line-height: 1.7;
+    color: #606d5e;
+}
+
+.experience-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid rgb(79 112 82 / 35%);
+    font-size: 15px;
+    font-weight: 600;
+    color: #304b38;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .experience-motion-enabled .experience-image img {
+        position: absolute;
+        top: -62px;
+        left: 0;
+        width: 100%;
+        height: calc(100% + 124px);
+        transform: translate3d(0, var(--experience-image-y, 0px), 0);
+    }
+
+    .experience-motion-enabled .experience-column--offset {
+        transform: translate3d(0, var(--experience-column-y, 0px), 0);
+    }
+}
+
+@media (max-width: 767px) {
+    .experience-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .experience-column--offset {
+        padding-top: 0;
+    }
+
+    .experience-image--sauna {
+        aspect-ratio: 4 / 5;
+    }
+
+    .experience-heading h2 {
+        font-size: clamp(2.4rem, 9vw, 3.5rem);
+    }
+}

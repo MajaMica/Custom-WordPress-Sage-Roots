@@ -3,7 +3,9 @@
 
     {{-- Logo --}}
     <a href="{{ home_url('/') }}" class="text-white text-2xl font-bold flex items-center gap-2 transition-colors duration-500" id="header-logo">
-      {{ $siteName }}
+      <img src="@asset('resources/images/logo.webp')"
+           alt="{{ $siteName }}"
+           class="oaza-brand-logo">
     </a>
 
     {{-- Desktop menu --}}

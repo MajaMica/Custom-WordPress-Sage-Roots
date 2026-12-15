@@ -1,56 +1,62 @@
-<section class="hero-full relative w-full min-h-[760px] md:min-h-[680px] h-auto md:h-[92svh] flex items-center justify-center overflow-hidden bg-white">
-  @if($pozadina)
-    <img src="{{ $pozadina['url'] }}" alt="{{ $pozadina['alt'] ?? $naslov }}"
-         class="absolute inset-0 w-full h-full object-cover z-0" />
-  @else
-    <img src="@asset('resources/images/hero-vila.webp')" alt="Lipovačka Oaza"
-         class="absolute inset-0 w-full h-full object-cover z-0" />
-  @endif
+<section class="hero-full oasis-hero" data-oasis-hero>
+  <div class="oasis-hero__atmosphere" aria-hidden="true"></div>
+  <div class="oasis-hero__light" aria-hidden="true"></div>
 
-  <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,28,19,0.64)_0%,rgba(15,28,19,0.18)_42%,rgba(15,28,19,0.78)_100%)] z-10"></div>
-
-  <div class="relative z-20 w-full site-container min-h-[inherit] md:h-full flex flex-col justify-between gap-16 pt-36 md:pt-40 pb-10 md:pb-16">
-
-    {{-- Top: Main headline --}}
-    <div class="max-w-3xl">
-      <p class="hero-location inline-flex items-center gap-3 px-5 py-2.5 rounded-full text-xs font-semibold mb-7">
-        {{ $lokacija }}
+  <div class="site-container oasis-hero__layout">
+    <div class="oasis-hero__content">
+      <p class="oasis-hero__location">
+        Vila u prirodi
       </p>
 
-      <h1 class="text-white text-4xl md:text-6xl lg:text-[clamp(4rem,5.5vw,6rem)] font-bold leading-[1.06] tracking-tight font-manrope">
-        {!! $naslov !!}
+      <h1 class="oasis-hero__title">
+        <span>Isključite<br> svet.</span>
+        <strong>Uključite</strong>
+        <span>sebe.</span>
       </h1>
+
+      <p class="oasis-hero__description">
+        {{ $podnaslov }}
+      </p>
+
+      <div class="oasis-hero__actions">
+        <a href="{{ $dugme_link['url'] }}" class="oasis-hero__primary">
+          {{ $dugme_tekst }}
+          <svg width="20" height="20" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.6"
+               aria-hidden="true">
+            <path d="M6 18 18 6M6 6h12v12"/>
+          </svg>
+        </a>
+
+        <a href="{{ $sekundarno_link['url'] }}" class="oasis-hero__secondary">
+          {{ $sekundarno_tekst }}
+        </a>
+      </div>
     </div>
 
-    {{-- Bottom --}}
-    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 w-full">
+    <div class="oasis-hero__scene">
+      <div class="oasis-hero__ground" aria-hidden="true"></div>
 
-      {{-- Watermark --}}
-      <div class="absolute bottom-0 left-0 opacity-[0.07] pointer-events-none select-none">
-        <span class="text-[120px] md:text-[220px] font-bold text-white font-manrope leading-none">Oaza</span>
-      </div>
+      <figure class="oasis-hero__photo oasis-hero__photo--green">
+        <picture>
+          <source media="(max-width: 767px)"
+                  srcset="@asset('resources/images/hero-green-mobile.webp')">
+          <img src="@asset('resources/images/hero-vila.webp')"
+               alt="Zelena spavaća soba Lipovačke Oaze"
+               decoding="async">
+        </picture>
+      </figure>
 
-      <div class="relative z-30 max-w-xl w-full">
-        <p class="text-white/90 text-lg md:text-xl font-light mb-6 leading-relaxed">
-          {{ $podnaslov }}
-        </p>
+      <figure class="oasis-hero__photo oasis-hero__photo--burgundy">
+        <picture>
+          <source media="(max-width: 767px)"
+                  srcset="@asset('resources/images/hero-burgundy-mobile.webp')">
+          <img src="@asset('resources/images/hero-burgundy.webp')"
+               alt="Bordo spavaća soba Lipovačke Oaze"
+               fetchpriority="high">
+        </picture>
+      </figure>
 
-        <div class="flex flex-wrap gap-4">
-          <a href="{{ $dugme_link['url'] }}"
-             class="oaza-button bg-[#4F7052] text-white px-7 py-4 rounded-2xl font-bold">
-            {{ $dugme_tekst }}
-          </a>
-
-          <a href="{{ $sekundarno_link['url'] }}"
-             class="oaza-button oaza-glass-button border border-white/40 text-white px-7 py-4 rounded-2xl font-bold">
-            {{ $sekundarno_tekst }}
-          </a>
-        </div>
-
-        <p class="text-white/70 text-sm mt-4">
-          {{ $datum_otvaranja }}
-        </p>
-      </div>
     </div>
   </div>
 </section>
