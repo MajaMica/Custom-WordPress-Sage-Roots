@@ -252,9 +252,16 @@ export function initOasisLight(hero) {
 
         if (!width || !height) return;
 
+        const pixelBudget = 150_000;
+
+        const scale = Math.min(
+            0.65,
+            Math.sqrt(pixelBudget / (width * height))
+        );
+
         renderer.setSize(
-            Math.round(width * 0.65),
-            Math.round(height * 0.65),
+            Math.max(1, Math.floor(width * scale)),
+            Math.max(1, Math.floor(height * scale)),
             false
         );
 
